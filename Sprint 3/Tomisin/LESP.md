@@ -6,7 +6,8 @@
 **Use Case:** Producer Product Listing and Inventory Management  
 **Author:** Tomisin  
 **Date:** 25 November 2026  
-**Status:** Preliminary evaluation completed – implementation verification pending
+**Last reviewed:** 2 December 2026  
+**Status:** Operational BPMN review completed – implementation verification pending
 
 ## 1. Introduction
 
@@ -502,7 +503,7 @@ The proposed implementation should determine product availability using stock qu
 
 These rules support accurate customer information and responsible inventory management.
 
-The exact implementation conditions, including how seasonal expiry is detected, must be confirmed during the operational BPMN and Camunda review.
+The operational BPMN evaluates stock and seasonal eligibility during inventory updates. Automatic seasonal expiry without an update and existing listing eligibility are not explicitly demonstrated. These conditions require implementation verification.
 
 ## 11. LESP Implementation Traceability Matrix
 
@@ -534,7 +535,7 @@ The following artefacts will be reviewed to establish whether proposed LESP cont
 | Strategic Dependency model | Stakeholder responsibilities and dependencies | Initial review completed |
 | Strategic Rationale model | Stakeholder goals and supporting tasks | Initial review completed |
 | Strategic BPMN | Alignment with business processes | Initial review completed |
-| Operational BPMN diagrams | Validation, decision logic and exception handling | Pending |
+| Operational BPMN diagrams | Validation, decision logic and exception handling | Screenshot review completed; executable files pending |
 | Camunda Forms | Field validation, accessibility and feedback | Pending |
 | Business logic and service code | Validation, security and availability rules | Pending |
 | Camunda process execution | Actual workflow behaviour | Pending |
@@ -546,11 +547,39 @@ Initial model reviews do not establish that the proposed LESP controls have been
 
 Actual testing outcomes, screenshots and code references will be documented during process testing and validation.
 
+### 12.1 Operational BPMN evidence review – 2 December 2026
+
+Both operational BPMN screenshots were reviewed against the proposed LESP controls and the requirements traceability matrix. The following findings concern design coverage only.
+
+| Risk | Observed design evidence | Remaining verification | Design status |
+|---|---|---|---|
+| R01 | Validate Product Details and correction loop | Confirm applicable allergen fields and server-side validation | Partial |
+| R02 | Producer interaction lane | Verify authentication and ownership enforcement; a lane does not establish access control | Unverified |
+| R03 | Organic claim decision, verification request and certification result decision before publication | Test valid and invalid certification; confirm whether service is simulated | Supported |
+| R04 | Validate Inventory Update, stock and seasonal gateways, available/unavailable outcomes | Check eligibility, automatic expiry, customer-facing status and consistency of saved inventory and availability | Partial |
+| R05 | Verification Timeout and Set Listing Pending Verification | Check initial request failures, producer notification and pending-listing recovery | Partial |
+| R06 | Correction and resubmission paths | Compare equivalent submissions and inspect error messages | Partial |
+| R07 | Producer interaction tasks | Inspect actual forms and keyboard accessibility | Pending |
+| R08 | Normal and alternative workflow paths provide a basis for test design | Execute and record tests | Pending |
+| R09 | Operational workflows mapped to requirements in traceability.md | Review executable models, interfaces and setup documentation | Partial |
+| R10 | Explicit workflow outcomes | Inspect actual audit records, identifiers and access controls | Pending |
+
+Supported means the relevant workflow control is visible, not that it has been implemented or tested. Partial means some design evidence exists but important aspects remain unconfirmed. Pending and unverified do not imply a confirmed defect.
+
+### 12.2 Critical evaluation of operational design
+
+**Product Listing and Validation:** The correction loop supports responsible automated decisions and reduces the risk of publishing invalid submissions. Conditional certification verification and the pending outcome distinguish technical unavailability from invalid certification. However, field-specific validation, notification, recovery from pending verification and failures during the initial request require further investigation. A pending end event does not itself establish a retry or resumption mechanism.
+
+**Inventory and Seasonal Availability Management:** The stock and seasonal gateways support the intended availability rules during inventory updates. The separate inventory saving and availability update tasks require verification that failures cannot leave inconsistent records. Existing listing approval and ownership checks, automatic seasonal expiry and propagation to customer-facing processes also require confirmation.
+
+**Risk reassessment:** The original inherent risk scores and illustrative residual risk example remain unchanged. No measured reduction in risk or successful implementation is claimed on the basis of screenshots. The proposed test identifiers remain provisional.
+
 ## 13. Current Limitations and Outstanding Actions
 
 The following limitations have been identified:
 
-- Revised operational BPMN diagrams are awaiting review.
+- Operational BPMN screenshots have been reviewed; editable BPMN files and executable configuration remain unverified.
+- Pending verification recovery, producer notification, automatic seasonal expiry and customer-facing availability propagation require further investigation.
 - Camunda Forms and executable business logic have not yet been verified as part of this evaluation.
 - Proposed security, accessibility and audit controls may exceed the current prototype scope.
 - Risk scores are preliminary qualitative estimates.
@@ -569,7 +598,8 @@ Outstanding actions:
 - [x] Establish a preliminary risk register.
 - [x] Propose mitigation measures.
 - [x] Map findings to requirements and proposed implementation controls.
-- [ ] Review revised operational BPMN diagrams.
+- [x] Review revised operational BPMN diagram screenshots.
+- [ ] Verify editable and executable BPMN files.
 - [ ] Verify Camunda Forms and business logic.
 - [ ] Finalise test cases.
 - [ ] Execute relevant tests.
@@ -587,7 +617,7 @@ Proposed mitigation measures include product information validation, organic cer
 
 Although these measures can improve system reliability and responsible operation, limitations remain. Automated validation cannot independently guarantee factual information accuracy, external services may fail, and successful testing cannot establish the absence of all software defects.
 
-The next stage is to verify the proposed controls against the operational BPMN diagrams, Camunda implementation and actual test results.
+The operational BPMN review provides preliminary design evidence for validation, correction, conditional certification verification, timeout handling and stock and seasonal availability decisions. Remaining gaps are recorded in Section 12 and traceability.md. The next stage is to verify the controls against the executable Camunda processes, forms, service code and actual test results.
 
 
 
@@ -617,3 +647,6 @@ ICO. (n.d.). A guide to the data protection principles. https://ico.org.uk/for-o
 - Group 31 Strategic Rationale Model.
 - Group 31 Strategic BPMN.
 - Sprint 3 – Requirements Traceability and Model Consistency Review (traceability.md).
+
+- Group 31 Operational BPMN – Product Listing and Validation (screenshot reviewed 2 December 2026).
+- Group 31 Operational BPMN – Inventory and Seasonal Availability Management (screenshot reviewed 2 December 2026).
