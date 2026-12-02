@@ -6,34 +6,18 @@
 **Use Case:** Producer Product Listing and Inventory Management  
 **Author:** Tomisin  
 **Date:** 25 November 2026  
-**Status:** Preliminary evaluation completed – implementation verification pending
+**Last reviewed:** 2 December 2026  
+**Status:** Final Sprint 3 evaluation – independent unit testing completed; wider controls remain unverified
 
 ## 1. Introduction
 
-This document evaluates the Legal, Ethical, Social and Professional (LESP) considerations associated with the design, development and implementation of the Bristol Regional Food Network marketplace.
+In this document, I look at the legal, ethical, social and professional issues that affect our Bristol Regional Food Network marketplace. I focus on the two functionalities our group selected: Product Listing and Validation, and Inventory and Seasonal Availability Management.
 
-The evaluation focuses on two selected functionalities:
-
-- Product Listing and Validation.
-- Inventory and Seasonal Availability Management.
-
-The purpose is to identify potential risks, assess their consequences, recommend appropriate mitigation measures and establish traceability between LESP considerations, business requirements and technical implementation.
-
-The evaluation also considers the limitations of automated processes and identifies areas requiring further testing and verification before the system can be considered ready for wider deployment.
+I started by reviewing our models and identifying risks. I then linked those risks to the requirements and used independent testing to check some of the controls in the implementation. I also considered the evidence produced by my teammates and the limitations that still need to be addressed before wider deployment.
 
 ## 2. Evaluation Objectives
 
-The objectives of this evaluation are to:
-
-- Identify relevant legal and regulatory responsibilities.
-- Promote fair, transparent and responsible automated decisions.
-- Evaluate the potential impact on producers, customers and local communities.
-- Encourage professional software development practices.
-- Identify, assess and prioritise risks.
-- Recommend appropriate mitigation measures.
-- Connect LESP findings to business requirements and technical implementation.
-- Establish verification methods for future testing.
-- Support the maintainability and integration readiness of the system for Task 2.
+My aim was to identify the main risks to producers and customers, explain how our system could reduce them, and check whether the proposed controls were supported by the implementation. I also wanted to make the findings useful for Task 2 by linking them to requirements, tests and outstanding integration work.
 
 ## 3. Legal Considerations
 
@@ -55,7 +39,7 @@ The marketplace may process personal information associated with registered prod
 - Collection of unnecessary personal information.
 - Disclosure of confidential information.
 
-**Recommended mitigation measures:**
+**Recommended controls:**
 
 - Authenticate registered producers.
 - Apply ownership-based authorisation.
@@ -64,7 +48,7 @@ The marketplace may process personal information associated with registered prod
 - Establish appropriate retention periods and lawful processing arrangements.
 - Avoid exposing confidential information through process logs.
 
-**Critical evaluation:**
+**Evaluation:**
 
 Authentication establishes a user's identity but does not independently prevent unauthorised actions. Ownership-based authorisation must also be enforced by the underlying services.
 
@@ -91,7 +75,7 @@ The marketplace should therefore support the collection and communication of acc
 - Health consequences and loss of customer confidence.
 - Potential regulatory non-compliance.
 
-**Recommended mitigation measures:**
+**Recommended controls:**
 
 - Require applicable allergen information.
 - Validate mandatory fields through Camunda Forms and underlying business logic.
@@ -99,7 +83,7 @@ The marketplace should therefore support the collection and communication of acc
 - Provide correction and resubmission opportunities.
 - Ensure relevant information can be communicated to downstream ordering and delivery processes.
 
-**Critical evaluation:**
+**Evaluation:**
 
 Mandatory fields and automated validation can reduce the likelihood of missing information. However, they cannot independently establish whether producer-supplied information is factually accurate.
 
@@ -122,7 +106,7 @@ The proposed marketplace incorporates an Organic Certification Verification Serv
 - Incorrect approval following external service failure.
 - Misleading customers and damaging marketplace credibility.
 
-**Recommended mitigation measures:**
+**Recommended controls:**
 
 - Verify certification when a producer makes an organic claim.
 - Prevent publication of unverified organic claims.
@@ -130,7 +114,7 @@ The proposed marketplace incorporates an Organic Certification Verification Serv
 - Notify producers when further information or action is required.
 - Provide an appropriate mechanism for resolving unsuccessful verification.
 
-**Critical evaluation:**
+**Evaluation:**
 
 External certification verification can improve the reliability of organic claims. However, the marketplace depends on the accuracy and availability of the verification service.
 
@@ -150,7 +134,7 @@ Customers should receive accurate information about products, prices, allergens,
 
 **Mitigation:** Validate product information, maintain accurate inventory records and communicate availability status clearly.
 
-**Critical evaluation:** Automated validation improves consistency but cannot guarantee that all information supplied by producers is truthful.
+**Evaluation:** Automated validation improves consistency but cannot guarantee that all information supplied by producers is truthful.
 
 **Related requirements:** REQ-06, REQ-07, REQ-08, REQ-11.
 
@@ -162,7 +146,7 @@ All producers should be subject to consistent validation and approval criteria r
 
 **Mitigation:** Apply consistent business rules and provide equivalent correction opportunities for comparable submissions.
 
-**Critical evaluation:** Identical validation rules promote fairness, but differences in technical ability may still disadvantage some producers. Accessible forms and meaningful guidance are therefore also necessary.
+**Evaluation:** Identical validation rules promote fairness, but differences in technical ability may still disadvantage some producers. Accessible forms and meaningful guidance are therefore also necessary.
 
 **Related requirements:** REQ-02, REQ-03, REQ-04, REQ-05.
 
@@ -174,7 +158,7 @@ The marketplace should maintain appropriate records of important product listing
 
 **Mitigation:** Maintain appropriate audit records, timestamps, authorised user identifiers and process execution histories.
 
-**Critical evaluation:** Audit records support accountability but may contain personal information. Access restrictions and appropriate retention policies must therefore be considered.
+**Evaluation:** Audit records support accountability but may contain personal information. Access restrictions and appropriate retention policies must therefore be considered.
 
 **Related requirements:** REQ-06, REQ-07, REQ-11.
 
@@ -186,7 +170,7 @@ Automated validation and certification decisions should not unnecessarily disadv
 
 **Mitigation:** Provide understandable error messages, correction opportunities and appropriate escalation mechanisms.
 
-**Critical evaluation:** Automation improves efficiency and consistency, but exceptional cases may require human intervention. A technical failure should not be treated as evidence of producer misconduct.
+**Evaluation:** Automation improves efficiency and consistency, but exceptional cases may require human intervention. A technical failure should not be treated as evidence of producer misconduct.
 
 **Related requirements:** REQ-03, REQ-12.
 
@@ -206,7 +190,7 @@ Producers may have different levels of technical knowledge and digital accessibi
 - Avoid unnecessary technical terminology.
 - Evaluate form accessibility and usability.
 
-**Critical evaluation:** Simplifying forms can improve accessibility, but necessary validation requirements must remain in place to protect customers and maintain information quality.
+**Evaluation:** Simplifying forms can improve accessibility, but necessary validation requirements must remain in place to protect customers and maintain information quality.
 
 **Related requirements:** REQ-01, REQ-03, REQ-06.
 
@@ -224,7 +208,7 @@ The marketplace can provide local producers with opportunities to promote and se
 
 **Mitigation:** Provide straightforward submission processes, accessible forms and consistent approval requirements.
 
-**Critical evaluation:** The marketplace has the potential to support local economic activity. However, actual economic improvements cannot be established without evidence of producer participation, sales and customer engagement.
+**Evaluation:** The marketplace has the potential to support local economic activity. However, actual economic improvements cannot be established without evidence of producer participation, sales and customer engagement.
 
 **Related requirements:** REQ-01, REQ-03, REQ-05.
 
@@ -243,7 +227,7 @@ The proposed availability rules include:
 
 **Mitigation:** Validate inventory updates, enforce seasonal restrictions and maintain accurate availability records.
 
-**Critical evaluation:** Accurate inventory management may support sustainability, but the system does not independently guarantee a reduction in food waste. Actual environmental benefits require further measurement.
+**Evaluation:** Accurate inventory management may support sustainability, but the system does not independently guarantee a reduction in food waste. Actual environmental benefits require further measurement.
 
 **Related requirements:** REQ-06, REQ-07, REQ-08, REQ-09, REQ-10.
 
@@ -255,7 +239,7 @@ Customers depend on reliable information when purchasing food products.
 
 **Mitigation:** Validate applicable product information, verify organic claims and maintain accurate availability information.
 
-**Critical evaluation:** Digital information controls support customer confidence, but physical food safety and the accuracy of producer declarations remain dependent on wider organisational responsibilities.
+**Evaluation:** Digital information controls support customer confidence, but physical food safety and the accuracy of producer declarations remain dependent on wider organisational responsibilities.
 
 **Related requirements:** REQ-02, REQ-04, REQ-05, REQ-11.
 
@@ -278,7 +262,7 @@ The development team should verify that the implementation satisfies functional 
 - End-to-end process testing.
 - Regression testing after corrections.
 
-**Critical evaluation:** Successful tests provide evidence of expected behaviour for the scenarios examined but cannot establish that the software is completely free from defects.
+**Evaluation:** Successful tests provide evidence of expected behaviour for the scenarios examined but cannot establish that the software is completely free from defects.
 
 **Related requirements:** REQ-01–REQ-12.
 
@@ -296,7 +280,7 @@ The marketplace should protect producer accounts, product information and underl
 - Secure credential management.
 - Appropriate error handling.
 
-**Critical evaluation:** Camunda Form validation alone is insufficient because requests may reach underlying services through other interfaces. Important security and validation rules should also be enforced at the service level.
+**Evaluation:** Camunda Form validation alone is insufficient because requests may reach underlying services through other interfaces. Important security and validation rules should also be enforced at the service level.
 
 **Related requirements:** REQ-01, REQ-02, REQ-06, REQ-07.
 
@@ -315,7 +299,7 @@ The implementation should be understandable, maintainable and suitable for furth
 - Maintain meaningful GitHub commit histories.
 - Review consistency between modelling artefacts and executable processes.
 
-**Critical evaluation:** Documentation improves maintainability only when it accurately reflects the current implementation. It must therefore be updated whenever significant changes occur.
+**Evaluation:** Documentation improves maintainability only when it accurately reflects the current implementation. It must therefore be updated whenever significant changes occur.
 
 **Related requirements:** REQ-01–REQ-12.
 
@@ -334,7 +318,7 @@ Team members should communicate progress honestly, acknowledge individual contri
 - Report actual testing results.
 - Disclose AI assistance in accordance with assessment requirements.
 
-**Critical evaluation:** Version control provides evidence of individual contributions, but meaningful collaboration also requires communication, shared understanding and coordination of responsibilities.
+**Evaluation:** Version control provides evidence of individual contributions, but meaningful collaboration also requires communication, shared understanding and coordination of responsibilities.
 
 ### 6.5 P5 – Reliability and Exception Handling
 
@@ -350,13 +334,13 @@ The marketplace depends on automated services, including the Organic Certificati
 - Provide meaningful notifications.
 - Monitor process execution.
 
-**Critical evaluation:** Retry mechanisms may reduce temporary service interruptions, but unlimited retries can introduce delays and resource consumption. Appropriate retry limits and resolution mechanisms should be considered.
+**Evaluation:** Retry mechanisms may reduce temporary service interruptions, but unlimited retries can introduce delays and resource consumption. Appropriate retry limits and resolution mechanisms should be considered.
 
 **Related requirements:** REQ-04, REQ-05, REQ-12.
 
 ## 7. Risk Assessment Methodology
 
-A qualitative risk assessment method is proposed to prioritise identified risks according to their likelihood and impact.
+I used a qualitative risk assessment to prioritise the risks based on their likelihood and impact.
 
 **Risk score = Likelihood × Impact**
 
@@ -400,7 +384,7 @@ The scores in this evaluation are preliminary qualitative estimates rather than 
 
 ### 8.1 Risk Prioritisation
 
-The preliminary assessment identifies the following priorities:
+I prioritised the risks in the following order:
 
 1. Missing or incorrect allergen information.
 2. Incorrect inventory and seasonal availability.
@@ -427,7 +411,7 @@ The numerical rankings are judgement-based and should not be interpreted as conf
 | R09 | Traceability and interface documentation | Review models, README files and service interfaces |
 | R10 | Appropriate audit records | Inspect process history and modification records |
 
-All mitigation measures remain subject to implementation verification.
+Section 12 records which controls I was able to test and which still need verification.
 
 ### 9.1 Residual Risk Example
 
@@ -455,13 +439,13 @@ The impact remains severe because an allergic reaction may still have serious co
 
 Furthermore, incorrect but completed allergen declarations may pass automated validation. The broader risk of inaccurate allergen information therefore remains and requires separate evaluation.
 
-This estimated reduction is illustrative and has not been established through actual testing.
+The regression tests support the missing-field control, but they do not establish this numerical reduction in risk. I have kept the example illustrative.
 
 ## 10. Connection to System Design
 
 ### 10.1 Product Listing and Validation
 
-The proposed implementation should support:
+The listing process is designed to support:
 
 - Collection of mandatory product information.
 - Validation of submitted product details.
@@ -486,7 +470,7 @@ Proposed form and service validation:
 | Harvest date | Valid date where applicable | Accuracy |
 | Best-before date | Valid date where applicable | Food quality |
 
-These validation rules are proposed design controls and require confirmation against the final implementation.
+These are the intended field rules. My regression tests cover name indirectly through a valid fixture, price and allergens, but do not independently verify every field in this table.
 
 ### 10.2 Inventory and Seasonal Availability Management
 
@@ -502,11 +486,11 @@ The proposed implementation should determine product availability using stock qu
 
 These rules support accurate customer information and responsible inventory management.
 
-The exact implementation conditions, including how seasonal expiry is detected, must be confirmed during the operational BPMN and Camunda review.
+The operational BPMN evaluates stock and seasonal eligibility during inventory updates. Automatic seasonal expiry without an update and existing listing eligibility are not explicitly demonstrated. These conditions require implementation verification.
 
 ## 11. LESP Implementation Traceability Matrix
 
-The requirement identifiers correspond to the preliminary requirements traceability document.
+The requirement identifiers match traceability.md.
 
 | Risk | Related requirements | Implementation control | Proposed verification |
 |---|---|---|---|
@@ -514,7 +498,7 @@ The requirement identifiers correspond to the preliminary requirements traceabil
 | R02 | REQ-01, REQ-06 | Ownership authorisation | TC-02 |
 | R03 | REQ-04, REQ-05 | Certification verification | TC-03 |
 | R04 | REQ-06–REQ-11 | Inventory and availability logic | TC-04–TC-07 |
-| R05 | REQ-12 | Service exception handling | TC-08 |
+| R05 | REQ-12 | Service exception handling | TC-08, TC-16 |
 | R06 | REQ-02, REQ-03 | Consistent validation rules | TC-09 |
 | R07 | REQ-01, REQ-03, REQ-06 | Accessible forms | TC-10 |
 | R08 | REQ-01–REQ-12 | Comprehensive testing | Full test suite |
@@ -523,72 +507,69 @@ The requirement identifiers correspond to the preliminary requirements traceabil
 
 Supporting security, accessibility and audit controls may require additional requirements beyond the original use case.
 
-The test identifiers are provisional and will be finalised during process testing and validation.
+The test identifiers refer to test-cases.md and test-results.md. A mapped test is not necessarily an executed test.
 
-## 12. Evidence and Implementation Verification Plan
+## 12. Implementation Review and Testing Evidence
 
-The following artefacts will be reviewed to establish whether proposed LESP controls are supported by the implementation.
+### 12.1 Independent testing
 
-| Artefact | Verification purpose | Status |
-|---|---|---|
-| Strategic Dependency model | Stakeholder responsibilities and dependencies | Initial review completed |
-| Strategic Rationale model | Stakeholder goals and supporting tasks | Initial review completed |
-| Strategic BPMN | Alignment with business processes | Initial review completed |
-| Operational BPMN diagrams | Validation, decision logic and exception handling | Pending |
-| Camunda Forms | Field validation, accessibility and feedback | Pending |
-| Business logic and service code | Validation, security and availability rules | Pending |
-| Camunda process execution | Actual workflow behaviour | Pending |
-| Test results | Evidence of functional correctness | Pending |
-| Process history and audit records | Accountability and traceability | Pending |
-| Service interface documentation | Task 2 integration readiness | Pending |
+On 2 December 2026, I ran 12 unit checks against the Sprint 2 business logic at commit `c5478939927badc4636e928973dbf3d08682fd45`. Eleven passed and one failed. TC-01 showed that the service accepted product information without an allergen field. I recorded this as DEF-01 and linked it to R01 and REQ-02, REQ-03 and REQ-05.
 
-Initial model reviews do not establish that the proposed LESP controls have been implemented.
+After Hamna updated the validation logic, I ran a revised regression suite against the combined implementation. I used a valid synthetic product and changed only the allergen field for TC-01. The test rejected missing, empty, whitespace-only, null, numeric and over-length values. Valid declarations and a 500-character value were accepted.
 
-Actual testing outcomes, screenshots and code references will be documented during process testing and validation.
+All 14 regression checks passed in my local execution. I kept the original baseline script and log so the earlier failure remains visible. The revised suite has different inputs and additional checks, so the two pass rates are not directly comparable.
+
+| Evidence | Result |
+|---|---|
+| evidence/baseline-unit-tests.txt | 11 passed, 1 failed |
+| evidence/regression-unit-tests.txt | 14 passed, 0 failed |
+| test_baseline.py | Original independent checks |
+| test_regression.py | Revised checks, including boundary cases |
+
+I consider DEF-01 resolved at unit level. This does not mean that incorrect but completed allergen declarations can be detected automatically or that the entire food information process is legally compliant.
+
+### 12.2 Risk evaluation after testing
+
+| Risk | Evidence and current assessment |
+|---|---|
+| R01 | TC-01 now passes. Missing or malformed allergen information is rejected by the service; factual accuracy remains unverified. |
+| R02 | TC-02 was not executed. Authentication and ownership enforcement still need verification. |
+| R03 | TC-03 and TC-13 passed using simulated certification. This supports the publication decision, not genuine certification. |
+| R04 | TC-04–TC-07 passed, including season boundaries. These check calculations, not persistent stock updates, listing eligibility or customer-facing availability. |
+| R05 | TC-08 and TC-16 passed using injected unavailable and timeout statuses. Actual message delivery and timer execution were not part of my unit tests. |
+| R06 | TC-09 and TC-15 passed. Equivalent inputs produced consistent results and corrected input was accepted. This is limited evidence, not a complete fairness assessment. |
+| R07 | TC-10 was not executed. Keyboard navigation, usability and accessibility still need testing. |
+| R08 | The baseline and regression suites provide evidence of independent testing and defect follow-up. They do not cover every workflow or security control. |
+| R09 | Traceability, interface review and Task 2 documentation support maintainability. Deployment instructions and shared data integration still need attention. |
+| R10 | TC-11 was not executed. Audit records, ownership identifiers and retention controls remain unverified. |
+
+### 12.3 Group implementation evidence
+
+I reviewed the operational models and considered the executable BPMN, forms and service interfaces as part of the consistency review in traceability.md. The listing process includes correction, conditional certification and pending verification paths. The inventory process includes validation and stock and seasonal decisions.
+
+Hamna's `Sprint 3/Hamna/Testing` folder contains evidence labelled for non-organic publication, invalid certification, certification correction, unavailable certification, timeout, inventory availability, invalid dates, inventory correction, out-of-season and zero-stock scenarios. It also contains screenshots labelled as 42 business logic tests and six worker tests passing. These are supporting team evidence, not tests I personally ran. Khadija's token simulation evidence supports the model review but does not replace runtime testing.
+
+I have not independently reproduced the live Camunda workflows. I therefore distinguish the team evidence from my own unit results and do not combine their test counts into a single pass rate.
+
+### 12.4 Remaining design concerns
+
+The pending verification outcome prevents an immediate publication decision after a technical failure, but producer notification, retry and recovery still need confirmation. Inventory calculations are supported by my tests, but automatic expiry without an update, existing listing eligibility, persistent shared storage and customer-facing availability remain open integration concerns.
+
+I have kept the original inherent risk scores and illustrative residual risk example. The tests provide evidence about specific controls, not measured incident probabilities.
 
 ## 13. Current Limitations and Outstanding Actions
 
-The following limitations have been identified:
+The main outstanding work is to verify ownership-based authorisation, accessibility and audit records (TC-02, TC-10 and TC-11). Wider integration also needs to establish how product information and availability are stored and shared, how pending verification is resolved, and how seasonal expiry is handled without a producer update.
 
-- Revised operational BPMN diagrams are awaiting review.
-- Camunda Forms and executable business logic have not yet been verified as part of this evaluation.
-- Proposed security, accessibility and audit controls may exceed the current prototype scope.
-- Risk scores are preliminary qualitative estimates.
-- No actual test results have been collected for this evaluation.
-- Automated validation cannot guarantee the factual accuracy of producer declarations.
-- A simulated certification service cannot establish genuine organic certification.
-- Economic and environmental benefits have not been measured.
-- Complete legal compliance cannot be established from the selected workflows alone.
-
-Outstanding actions:
-
-- [x] Identify legal considerations.
-- [x] Identify ethical considerations.
-- [x] Identify social considerations.
-- [x] Identify professional considerations.
-- [x] Establish a preliminary risk register.
-- [x] Propose mitigation measures.
-- [x] Map findings to requirements and proposed implementation controls.
-- [ ] Review revised operational BPMN diagrams.
-- [ ] Verify Camunda Forms and business logic.
-- [ ] Finalise test cases.
-- [ ] Execute relevant tests.
-- [ ] Collect implementation evidence.
-- [ ] Reassess residual risks based on available evidence.
-- [ ] Update the final LESP evaluation.
+Automated validation cannot guarantee truthful producer declarations. The simulated certification service cannot establish genuine organic certification. I have not measured economic or environmental benefits, and the prototype tests cannot establish complete legal compliance.
 
 ## 14. Conclusion
 
-This preliminary evaluation identified 16 Legal, Ethical, Social and Professional considerations and consolidated them into 10 principal risks associated with the Bristol Regional Food Network marketplace.
+I identified 16 LESP considerations and grouped them into 10 risks. Allergen information was my highest priority because missing or incorrect information could have serious consequences for customers.
 
-The highest-priority risks relate to allergen information, inventory accuracy and insufficient software testing.
+The most useful finding from my testing was DEF-01. The original service accepted a product without allergen information, but after the validation was updated, my revised regression test passed. This showed me why important checks need to exist in the business logic as well as in the forms.
 
-Proposed mitigation measures include product information validation, organic certification verification, ownership-based authorisation, accessible forms, appropriate exception handling and comprehensive testing.
-
-Although these measures can improve system reliability and responsible operation, limitations remain. Automated validation cannot independently guarantee factual information accuracy, external services may fail, and successful testing cannot establish the absence of all software defects.
-
-The next stage is to verify the proposed controls against the operational BPMN diagrams, Camunda implementation and actual test results.
-
+The inventory and simulated certification tests also support the intended business rules. However, I cannot claim that every LESP control is implemented or that the system is ready for production. The remaining security, accessibility, audit and integration concerns should be considered in Task 2.
 
 
 ## 15. References
@@ -617,3 +598,10 @@ ICO. (n.d.). A guide to the data protection principles. https://ico.org.uk/for-o
 - Group 31 Strategic Rationale Model.
 - Group 31 Strategic BPMN.
 - Sprint 3 – Requirements Traceability and Model Consistency Review (traceability.md).
+
+- Group 31 Operational BPMN – Product Listing and Validation (screenshot reviewed 2 December 2026).
+- Group 31 Operational BPMN – Inventory and Seasonal Availability Management (screenshot reviewed 2 December 2026).
+
+- Independent testing: [test-results.md](test-results.md), [test_baseline.py](test_baseline.py), [test_regression.py](test_regression.py), and the logs in [evidence](evidence/).
+- Hamna’s Sprint 3 testing evidence: [Testing](../Hamna/Testing/).
+- Task 2 integration review: [task2-readiness.md](task2-readiness.md).

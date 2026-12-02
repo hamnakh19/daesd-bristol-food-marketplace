@@ -1,0 +1,26 @@
+test_TC01_missing_allergen_service (__main__.BaselineTests.test_TC01_missing_allergen_service) ... FAIL
+test_TC03_invalid_certification (__main__.BaselineTests.test_TC03_invalid_certification) ... ok
+test_TC04_zero_stock (__main__.BaselineTests.test_TC04_zero_stock) ... ok
+test_TC05_positive_stock_in_season (__main__.BaselineTests.test_TC05_positive_stock_in_season) ... ok
+test_TC06_positive_stock_outside_season (__main__.BaselineTests.test_TC06_positive_stock_outside_season) ... ok
+test_TC07_invalid_inventory (__main__.BaselineTests.test_TC07_invalid_inventory) ... ok
+test_TC08_unavailable_certification (__main__.BaselineTests.test_TC08_unavailable_certification) ... ok
+test_TC09_repeatable_validation (__main__.BaselineTests.test_TC09_repeatable_validation) ... ok
+test_TC12_nonorganic_publication_decision (__main__.BaselineTests.test_TC12_nonorganic_publication_decision) ... ok
+test_TC13_organic_publication_decision (__main__.BaselineTests.test_TC13_organic_publication_decision) ... ok
+test_TC14_invalid_prices (__main__.BaselineTests.test_TC14_invalid_prices) ... ok
+test_TC15_corrected_input (__main__.BaselineTests.test_TC15_corrected_input) ... ok
+
+======================================================================
+FAIL: test_TC01_missing_allergen_service (__main__.BaselineTests.test_TC01_missing_allergen_service)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tomisin_l/Desktop/daesd-bristol-food-marketplace/Sprint 3/Tomisin/test_baseline.py", line 38, in test_TC01_missing_allergen_service
+    self.assertFalse(validate_product(PRODUCT)['productValid'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+FAILED (failures=1)
