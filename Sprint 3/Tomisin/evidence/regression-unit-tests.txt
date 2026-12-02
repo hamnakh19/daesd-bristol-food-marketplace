@@ -1,0 +1,19 @@
+test_TC01_missing_allergen_service (__main__.RegressionTests.test_TC01_missing_allergen_service) ... ok
+test_TC03_invalid_certification (__main__.RegressionTests.test_TC03_invalid_certification) ... ok
+test_TC04_zero_stock (__main__.RegressionTests.test_TC04_zero_stock) ... ok
+test_TC05_positive_stock_in_season (__main__.RegressionTests.test_TC05_positive_stock_in_season) ... ok
+test_TC05_season_boundaries (__main__.RegressionTests.test_TC05_season_boundaries) ... ok
+test_TC06_positive_stock_outside_season (__main__.RegressionTests.test_TC06_positive_stock_outside_season) ... ok
+test_TC07_invalid_inventory (__main__.RegressionTests.test_TC07_invalid_inventory) ... ok
+test_TC08_unavailable_certification (__main__.RegressionTests.test_TC08_unavailable_certification) ... ok
+test_TC09_repeatable_validation (__main__.RegressionTests.test_TC09_repeatable_validation) ... ok
+test_TC12_nonorganic_publication_decision (__main__.RegressionTests.test_TC12_nonorganic_publication_decision) ... ok
+test_TC13_organic_publication_decision (__main__.RegressionTests.test_TC13_organic_publication_decision) ... ok
+test_TC14_invalid_prices (__main__.RegressionTests.test_TC14_invalid_prices) ... ok
+test_TC15_corrected_input (__main__.RegressionTests.test_TC15_corrected_input) ... ok
+test_TC16_timeout_decision_only (__main__.RegressionTests.test_TC16_timeout_decision_only) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK

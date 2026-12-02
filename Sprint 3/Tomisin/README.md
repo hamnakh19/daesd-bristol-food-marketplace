@@ -3,144 +3,89 @@
 **Project:** Bristol Regional Food Network  
 **Group:** 31  
 **Student:** Tomisin  
-**Use Case:** Producer Product Listing and Inventory Management
+**Use case:** Producer Product Listing and Inventory Management
 
 ## 1. Overview
 
-During Sprint 3, my responsibilities focused on model consistency, requirements traceability, LESP evaluation, independent testing and Task 2 integration readiness.
+During Sprint 3, I focused on model consistency, requirements traceability, LESP evaluation, independent testing and preparation for Task 2. My aim was to check whether our implementation met the original requirements and identify areas that needed improvement.
 
-My main objective was to check whether our implementation reflected the original business requirements, identify areas requiring improvement and evaluate how our existing work could support further development in Task 2.
+Our group worked on two functionalities: Product Listing and Validation, and Inventory and Seasonal Availability Management.
 
-Our group focused on two functionalities:
+## 2. My contributions
 
-- Product Listing and Validation.
-- Inventory and Seasonal Availability Management.
+I reviewed our i* SD and SR models, strategic BPMN and operational BPMN diagrams. I created a traceability matrix with 12 requirement identifiers and linked them to the implementation and testing evidence.
 
-## 2. My Contributions
+For the LESP evaluation, I considered issues such as allergen information, organic certification, data protection, accessibility and accountability. I documented 10 risks and linked them to relevant requirements and tests.
 
-### Model Consistency and Requirements Traceability
+I prepared 16 test scenarios and used Python's built-in `unittest` framework to test the business logic independently. I also reviewed the interfaces between the forms, BPMN processes and services, and considered how these components could be reused in Task 2.
 
-I reviewed our i* SD and SR models, strategic BPMN and operational BPMN diagrams to check how the original requirements were represented throughout development.
+## 3. Testing results
 
-I created a traceability matrix containing 12 requirement identifiers and documented areas where further clarification or implementation verification was needed.
+| Test suite | Checks | Passed | Failed |
+|---|---:|---:|---:|
+| Sprint 2 baseline | 12 | 11 | 1 |
+| Sprint 3 regression | 14 | 14 | 0 |
 
-### LESP Evaluation
+My baseline testing identified a missing allergen validation check (DEF-01). The service accepted a product without allergen information. After Hamna updated the validation logic, I ran a revised regression suite and all 14 checks passed on my Mac on 2 December 2026.
 
-I evaluated the legal, ethical, social and professional considerations relevant to our marketplace.
+I kept the original failed test and its output to show how the issue was identified and corrected. DEF-01 is resolved at unit level. The revised suite covers 13 of the 16 planned scenario IDs, including two checks for TC-05. The suites have different inputs and coverage, so their pass rates are not directly comparable measures of overall system quality.
 
-This included food information accuracy, organic certification, data protection, accessibility, accountability and software reliability.
+Hamna's workflow and worker testing provides separate supporting group evidence in [her testing folder](../Hamna/Testing). I did not independently run the live Camunda workflows.
 
-I also created a risk register and linked relevant risks to proposed test cases.
-
-### Independent Testing
-
-I prepared 16 test scenarios covering normal process execution, invalid inputs, boundary conditions, exception handling and relevant LESP controls.
-
-With AI assistance, I developed an automated Python testing script and independently executed 12 unit-level checks against our Sprint 2 business logic.
-
-The results were:
-
-| Outcome | Number |
-|---|---:|
-| Tests executed | 12 |
-| Passed | 11 |
-| Failed | 1 |
-| Pass rate | 91.67% |
-
-The failed test identified a service-level allergen validation gap. The validation function accepted a product with missing allergen information.
-
-I documented this issue as DEF-01 and linked it to the requirements traceability matrix and LESP risk register.
-
-### Task 2 Integration Readiness
-
-I reviewed how our existing models, processes and services could be reused during Task 2.
-
-I identified integration requirements relating to shared product information, consistent process variables, service interfaces, inventory availability and connections to other marketplace processes.
-
-## 3. Documentation and Evidence
+## 4. Documentation and evidence
 
 | File | Description |
 |---|---|
-| [traceability.md](traceability.md) | Requirements mappings and model consistency observations |
-| [LESP.md](LESP.md) | Legal, ethical, social and professional evaluation |
-| [test-cases.md](test-cases.md) | Detailed test scenarios and expected outcomes |
-| [test-results.md](test-results.md) | Actual testing outcomes, defects and limitations |
-| [test_baseline.py](test_baseline.py) | Independent automated testing script |
-| [task2-readiness.md](task2-readiness.md) | Integration readiness assessment and recommendations |
-| [baseline-unit-tests.txt](evidence/baseline-unit-tests.txt) | Actual terminal output from baseline testing |
+| [traceability.md](traceability.md) | Requirement mappings and model consistency review |
+| [LESP.md](LESP.md) | Legal, ethical, social and professional evaluation and risks |
+| [test-cases.md](test-cases.md) | Planned scenarios and expected outcomes |
+| [test-results.md](test-results.md) | Actual results, defect, retesting and limitations |
+| [test_baseline.py](test_baseline.py) | Original independent testing script |
+| [test_regression.py](test_regression.py) | Revised regression testing script |
+| [task2-readiness.md](task2-readiness.md) | Integration readiness and recommendations |
+| [baseline-unit-tests.txt](evidence/baseline-unit-tests.txt) | Original terminal output |
+| [regression-unit-tests.txt](evidence/regression-unit-tests.txt) | Final regression terminal output |
 
-## 4. Reproducing the Baseline Tests
+## 5. Reproducing the tests
 
-The tests were executed using Python's built-in unittest framework on macOS.
+Run these commands from the repository root using Python 3.
 
-**Tested branch:** hamna-DAESD
+### Original baseline
 
-**Tested commit:** c5478939927badc4636e928973dbf3d08682fd45
-
-I used a separate Git worktree to test the business logic without modifying my teammates' source code.
-
-From the repository root, retrieve the remote branch information:
+The baseline was tested against commit `c5478939927badc4636e928973dbf3d08682fd45` from Hamna's branch. I used a separate Git worktree so I could test the code without changing her branch.
 
 ```bash
 git fetch --all
-```
-
-Create a separate checkout of the tested implementation:
-
-```bash
 git worktree add --detach "../daesd-testing" c5478939927badc4636e928973dbf3d08682fd45
-```
-
-If the testing worktree already exists at this commit, this step can be skipped.
-
-Run the automated tests:
-
-```bash
 python3 "Sprint 3/Tomisin/test_baseline.py" "../daesd-testing/Sprint 2/Service Tasks and Business Logic"
 ```
 
-To save the execution output:
+If the worktree already exists at that commit, skip the creation command. The expected historical result is 11 passes and one failure.
+
+### Sprint 3 regression
 
 ```bash
-python3 "Sprint 3/Tomisin/test_baseline.py" "../daesd-testing/Sprint 2/Service Tasks and Business Logic" 2>&1 | tee "Sprint 3/Tomisin/evidence/baseline-unit-tests.txt"
+python3 "Sprint 3/Tomisin/test_regression.py" "Sprint 2/Service Tasks and Business Logic"
 ```
 
-The baseline execution produced 11 successful checks and one failure.
+The recorded result was 14 passes. To capture a new run without replacing the original evidence:
 
-The failed test is intentionally retained as evidence of the identified validation issue.
+```bash
+python3 "Sprint 3/Tomisin/test_regression.py" "Sprint 2/Service Tasks and Business Logic" 2>&1 | tee "Sprint 3/Tomisin/evidence/regression-rerun.txt"
+```
 
-## 5. Current Progress
+The exact commit for the recorded regression run was not captured in the terminal output.
 
-- [x] Model consistency review.
-- [x] Requirements traceability matrix.
-- [x] LESP evaluation and risk register.
-- [x] Detailed test plan.
-- [x] Independent automated testing script.
-- [x] Sprint 2 baseline testing.
-- [x] Testing evidence and defect documentation.
-- [x] Preliminary Task 2 integration readiness assessment.
-- [ ] Final Sprint 3 implementation review.
-- [ ] Sprint 3 regression testing.
-- [ ] End-to-end integration verification.
-- [ ] Final readiness assessment.
+## 6. Reflection and Task 2 readiness
 
-## 6. Reflection
+One of the main things I learned was that having a correct process model does not necessarily mean the implementation behaves correctly. The allergen issue helped me understand why important validation checks need to exist in the business logic as well as in the forms.
 
-One of the main things I learned during Sprint 3 was that having a correct process model does not necessarily mean the implementation behaves correctly.
-
-My independent testing identified an allergen validation issue that was not immediately apparent from reviewing the BPMN diagrams.
-
-This helped me understand the importance of connecting requirements, LESP considerations and practical testing.
-
-I also learned how Git worktrees can be used to test another team member's implementation without interfering with their development branch.
-
-These skills will be useful during Task 2, particularly when integrating different components and checking that changes do not introduce new defects.
+I also learned how Git worktrees can be used to test another team member's code without interfering with their development branch. For Task 2, our existing models, processes and services provide a useful foundation, but we still need to consider how product information will be shared across the marketplace.
 
 ## 7. Limitations
 
-The recorded automated testing results relate to the Sprint 2 business logic rather than the final Sprint 3 implementation.
+My automated tests check individual business rules and decisions, not complete live workflows. The certification service is simulated, and the timeout test checks the resulting decision rather than the actual Camunda timer. Authorisation, accessibility, audit records, shared persistent storage, automatic seasonal expiry and customer-facing availability still need further verification.
 
-Although most of the tested functions behaved as expected, further testing is required to confirm successful Camunda process execution, service integration and customer-facing behaviour.
+## 8. AI assistance
 
-The organic certification service is simulated, and some security, accessibility and audit controls remain unverified.
-
+I used ChatGPT to help develop the independent testing scripts,  explain the testing approach. I executed the tests locally and recorded the actual results. The documentation distinguishes my testing from the work completed by other group members.

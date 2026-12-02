@@ -5,271 +5,167 @@
 **Use Case:** Producer Product Listing and Inventory Management  
 **Author:** Tomisin  
 **Date:** 2 December 2026  
-**Status:** Baseline testing completed – Sprint 3 regression testing pending
+**Status:** Independent baseline and regression testing completed; group integration evidence available
 
 ## 1. Introduction
 
-This document records independent testing outcomes, implementation findings and integration issues associated with the two selected functionalities:
+I carried out independent testing of the business logic for Product Listing and Validation and Inventory and Seasonal Availability Management. My aim was to check whether the implementation followed the requirements, identify any weaknesses and use the results to support my traceability and LESP evaluation.
 
-- Product Listing and Validation.
-- Inventory and Seasonal Availability Management.
+I first tested the Sprint 2 implementation and then repeated the checks using an updated script against the combined Sprint 3 implementation. I kept the original results so that the changes could be traced.
 
-The results correspond to the test cases defined in test-cases.md and support the requirements traceability, LESP evaluation and Task 2 integration readiness assessment.
-
-## 2. Testing Environment and Implementation Version
+## 2. Testing environment
 
 | Component | Details |
 |---|---|
 | Operating system | macOS |
-| Programming language | Python 3 |
-| Testing framework | unittest |
-| Source branch | hamna-DAESD |
-| Source commit | c5478939927badc4636e928973dbf3d08682fd45 |
-| Implementation version | Sprint 2 |
-| Testing script | test_baseline.py |
-| Testing date | 2 December 2026 |
-| Testing approach | Independent unit-level testing |
-| Evidence | evidence/baseline-unit-tests.txt |
+| Language and framework | Python 3, unittest |
+| Baseline branch | hamna-DAESD |
+| Baseline commit | `c5478939927badc4636e928973dbf3d08682fd45` |
+| Regression version | Combined Sprint 3 implementation on Tomi-DAESD |
+| Source folder | Sprint 2/Service Tasks and Business Logic |
+| Test date | 2 December 2026 |
+| Scripts | test_baseline.py and test_regression.py |
 
-A separate Git worktree was created to access the business logic implementation without modifying the original source files or interfering with individual development branches.
+I used a separate Git worktree for the baseline so I could test Hamna's code without changing it. The regression script uses synthetic product data and fixes the availability evaluation date to 2 December 2026 so that seasonal tests are repeatable. The exact regression commit was not recorded in the terminal output.
 
-The baseline tests were executed twice, producing consistent pass and fail outcomes.
+## 3. Results summary
 
-## 3. Baseline Test Execution Summary
+| Metric | Baseline | Revised regression suite |
+|---|---:|---:|
+| Automated checks | 12 | 14 |
+| Passed | 11 | 14 |
+| Failed | 1 | 0 |
+| Pass rate | 91.67% | 100% |
+| Execution time | 0.001 seconds | 0.001 seconds |
 
-| Metric | Result |
-|---|---:|
-| Planned test scenarios | 16 |
-| Automated unit-level checks executed | 12 |
-| Passed | 11 |
-| Failed | 1 |
-| Planned scenarios not yet tested | 4 |
-| Unit-level pass rate | 91.67% |
-| Recorded execution time | 0.001 seconds |
+The original baseline was run twice with the same outcomes. The revised suite covers 13 of the 16 planned scenario IDs, with two checks for TC-05 and several subtests. Three scenario IDs remain untested independently. The suites differ in inputs and scope, so their pass rates should not be treated as a direct measure of overall system improvement.
 
-The pass rate applies only to the 12 executed unit-level checks. It does not represent overall system correctness or end-to-end process completion.
+## 4. Detailed test results
 
-## 4. Detailed Test Results
-
-| Test ID | Scenario | Expected outcome | Actual outcome | Unit-level result |
+| ID | Scenario | Baseline | Regression | Regression finding |
 |---|---|---|---|---|
-| TC-01 | Missing allergen information | Product rejected | Validation returned True | FAIL |
-| TC-02 | Unauthorised modification | Access denied | Not evaluated | Not executed |
-| TC-03 | Invalid organic certification | Invalid certification result | Expected result returned | PASS |
-| TC-04 | Zero stock | Product unavailable | Expected availability result returned | PASS |
-| TC-05 | Positive stock within season | Product available | Expected availability result returned | PASS |
-| TC-06 | Positive stock outside season | Product unavailable | Expected availability result returned | PASS |
-| TC-07 | Invalid inventory information | Invalid input rejected | Expected validation result returned | PASS |
-| TC-08 | Certification unavailable | Pending verification decision | Expected result returned | PASS |
-| TC-09 | Repeatable validation | Consistent decisions | Consistent results returned | PASS |
-| TC-10 | Form accessibility | Accessible form interaction | Not evaluated | Not executed |
-| TC-11 | Inventory audit records | Appropriate records available | Not evaluated | Not executed |
-| TC-12 | Valid non-organic product | Publication permitted | Expected publication decision returned | PASS |
-| TC-13 | Valid organic product | Publication permitted after verification | Expected publication decision returned | PASS |
-| TC-14 | Invalid product prices | Invalid prices rejected | Expected validation results returned | PASS |
-| TC-15 | Corrected product information | Corrected input accepted | Expected validation result returned | PASS |
-| TC-16 | Certification timeout | Pending verification path | Not evaluated | Not executed |
+| TC-01 | Missing or invalid allergens | FAIL | PASS | Missing, blank and invalid values rejected; valid declarations accepted |
+| TC-02 | Unauthorised modification | Not run | Not run | Ownership and access controls not verified |
+| TC-03 | Invalid certification | PASS | PASS | Simulated invalid certificate prevents publication decision |
+| TC-04 | Zero stock | PASS | PASS | OUT_OF_STOCK returned |
+| TC-05 | Positive stock within season | PASS | PASS (two checks) | AVAILABLE returned, including start and end dates |
+| TC-06 | Positive stock outside season | PASS | PASS | OUT_OF_SEASON returned |
+| TC-07 | Invalid inventory | PASS | PASS | Negative stock, reversed and missing dates rejected |
+| TC-08 | Certification unavailable | PASS | PASS | Injected UNAVAILABLE status leads to pending verification and blocks publication |
+| TC-09 | Repeatable validation | PASS | PASS | Equivalent valid inputs with different producer IDs return the same result |
+| TC-10 | Form accessibility | Not run | Not run | Accessibility not independently assessed |
+| TC-11 | Audit records | Not run | Not run | Persistent audit records not verified |
+| TC-12 | Valid non-organic product | PASS | PASS | PUBLISHED decision returned |
+| TC-13 | Valid organic product | PASS | PASS | Simulated valid certificate permits publication decision |
+| TC-14 | Invalid prices | PASS | PASS | Negative, zero, missing, boolean, string and non-finite prices rejected |
+| TC-15 | Corrected product information | PASS | PASS | Invalid price rejected and corrected input accepted |
+| TC-16 | Certification timeout | Not run | PASS (decision only) | Injected TIMEOUT status leads to pending verification and blocks publication |
 
-These results represent selected business logic assertions associated with the planned test scenarios. Full process execution, persistent storage, user interaction and integration behaviour require separate verification.
+These are function-level checks, not full workflow tests. In particular, TC-05 checks availability calculations rather than a stored replenishment transaction, TC-15 does not execute the BPMN correction loop, and TC-08 and TC-16 do not trigger actual worker exceptions or message/timer events.
 
-## 5. Defect Register
+## 5. Defect register
 
-### DEF-01 – Missing Service-Level Allergen Validation
+### DEF-01 – Missing service-level allergen validation
 
 | Attribute | Details |
 |---|---|
-| Defect ID | DEF-01 |
-| Associated test | TC-01 |
-| Affected module | validateProduct.py |
-| Affected function | validate_product() |
-| Related requirements | REQ-02, REQ-03, REQ-05 |
-| Related LESP risk | R01 |
-| Related traceability observation | OBS-07 |
+| Module/function | validateProduct.py / validate_product() |
+| Related test | TC-01 |
+| Requirements | REQ-02, REQ-03, REQ-05 |
+| LESP risk | R01 |
+| Traceability observation | OBS-07 |
 | Priority | High |
-| Status | Open in tested baseline |
-| Reproducibility | Reproduced in two executions |
-| Sprint 3 status | Awaiting verification |
+| Baseline status | Failed in two executions |
+| Current status | Fix verified at unit level |
 
-**Description**
+During baseline testing, I found that the validation function returned `productValid=True` even though the test product had no allergen information. I expected it to return False. I documented this as DEF-01 because required food information should be checked in the business logic as well as in the form.
 
-The product validation service accepts the test product despite missing allergen information.
+Hamna subsequently added server-side allergen validation. For the regression test, I first checked that a valid product passed, then removed or changed only the allergen field. This made it possible to isolate the validation rule.
 
-**Expected result**
+| Allergen input | Regression result |
+|---|---|
+| Missing, empty or whitespace only | Rejected |
+| Null or numeric value | Rejected |
+| 501 characters | Rejected |
+| 500 characters | Accepted |
+| None declared | Accepted |
+| Milk | Accepted |
 
-The service should reject incomplete product information where an allergen declaration is required.
+TC-01 passed in my local regression run. I can therefore mark the original missing-field defect as resolved at unit level. This does not establish that allergen declarations are factually correct, that the full workflow always prevents incomplete publication or that the system complies with all food legislation.
 
-**Actual result**
+## 6. Source review findings
 
-The validation function returned:
-
-`productValid: True`
-
-The automated test produced:
-
-`AssertionError: True is not false`
-
-**Potential impact**
-
-Incomplete product information could pass service-level validation. If equivalent validation is not enforced elsewhere, this could allow incomplete information to progress towards publication.
-
-This represents a potential food information, consumer safety and professional software quality concern.
-
-**Recommended corrective action**
-
-- Verify the allergen field identifier used by the Camunda Form.
-- Implement appropriate service-level validation for required allergen declarations.
-- Distinguish missing information from an explicit declaration that no allergens are present.
-- Provide meaningful validation feedback.
-- Repeat TC-01 following implementation changes.
-- Verify that the complete BPMN correction path prevents incomplete publication.
-
-**Limitation**
-
-The failed test confirms a service-level validation gap in the tested baseline. It does not establish that an incomplete product can successfully pass the complete Camunda workflow or that a legal violation has occurred.
-
-## 6. Baseline Source Review Findings
-
-| ID | Finding | Potential impact | Recommended action |
-|---|---|---|---|
-| F-01 | Missing service-level allergen validation, supported by TC-01 | Incomplete product information may pass validation | Strengthen validation and repeat testing |
-| F-02 | Simulated certification verification | Simulated results do not establish genuine certification | Document external integration requirements |
-| F-03 | Product ownership and listing eligibility require additional verification | Unauthorised or ineligible products may receive incorrect updates | Verify authorisation and eligibility controls |
-| F-04 | Date-dependent availability calculations | Tests may behave differently on different dates | Use controlled evaluation dates |
-| F-05 | Publication decisions do not independently demonstrate persistent publication | Function-level success may not represent customer-visible publication | Verify storage and customer-facing integration |
-
-F-01 is supported by executed automated testing. The remaining findings require further implementation and integration verification.
-
-## 7. Evidence Register
-
-| Evidence ID | Description | File | Status |
-|---|---|---|---|
-| EV-01 | Independent automated baseline testing | evidence/baseline-unit-tests.txt | Available |
-| EV-02 | Automated testing source code | test_baseline.py | Available |
-| EV-03 | Terminal screenshot | evidence/baseline-test-execution.png | Planned |
-| EV-04 | Product listing workflow execution | To be recorded | Pending |
-| EV-05 | Inventory management workflow execution | To be recorded | Pending |
-| EV-06 | Certification exception workflow | To be recorded | Pending |
-| EV-07 | Form accessibility and validation | To be recorded | Pending |
-| EV-08 | Sprint 3 regression testing | To be recorded | Pending |
-
-## 8. LESP Evaluation
-
-### Legal considerations
-
-The failed allergen validation test provides evidence of a potential weakness associated with R01. Appropriate validation is necessary to support the provision of required food information.
-
-However, the unit-level result does not independently establish regulatory non-compliance.
-
-### Ethical considerations
-
-The repeatable validation check produced consistent outcomes. This provides limited evidence of deterministic behaviour but does not establish fairness across all producer circumstances.
-
-### Social considerations
-
-Successful stock and seasonal availability checks support the intended provision of accurate availability information.
-
-Customer-facing accuracy and actual reductions in food waste have not been independently demonstrated.
-
-### Professional considerations
-
-Independent automated testing, reproducible evidence, version identification and defect documentation support professional software development practices.
-
-The identified validation defect demonstrates the importance of critical evaluation and regression testing.
-
-### Residual risk assessment
-
-Existing LESP risk scores are retained until sufficient evidence demonstrates that relevant controls have been implemented and are effective across the complete system.
-
-## 9. Sprint 3 Regression Testing Plan
-
-| Test ID | Baseline unit result | Sprint 3 result |
+| ID | Finding | Current evaluation |
 |---|---|---|
-| TC-01 | FAIL | Pending |
-| TC-02 | Not executed | Pending |
-| TC-03 | PASS | Pending |
-| TC-04 | PASS | Pending |
-| TC-05 | PASS | Pending |
-| TC-06 | PASS | Pending |
-| TC-07 | PASS | Pending |
-| TC-08 | PASS | Pending |
-| TC-09 | PASS | Pending |
-| TC-10 | Not executed | Pending |
-| TC-11 | Not executed | Pending |
-| TC-12 | PASS | Pending |
-| TC-13 | PASS | Pending |
-| TC-14 | PASS | Pending |
-| TC-15 | PASS | Pending |
-| TC-16 | Not executed | Pending |
+| F-01 | Missing service-level allergen validation | Fix verified by TC-01 |
+| F-02 | Simulated certification verification | Valid and invalid registry responses tested; real external integration remains unverified |
+| F-03 | Ownership and listing eligibility | Still require verification |
+| F-04 | Date-dependent availability | Controlled evaluation date and boundary checks added |
+| F-05 | Publication and availability decisions | Persistent storage and customer-visible outcomes remain unverified |
 
-Regression testing will establish whether the updated implementation resolves identified defects without introducing failures in previously successful business logic.
+## 7. Evidence register
 
-## 10. Reproducing the Baseline Tests
+| ID | Evidence | Location/status |
+|---|---|---|
+| EV-01 | Independent baseline output | [baseline-unit-tests.txt](evidence/baseline-unit-tests.txt) |
+| EV-02 | Baseline script | [test_baseline.py](test_baseline.py) |
+| EV-03 | Baseline screenshot | Optional; not confirmed |
+| EV-04 | Product listing workflow | [Hamna's testing evidence](../Hamna/Testing) |
+| EV-05 | Inventory workflow | [Hamna's testing evidence](../Hamna/Testing) |
+| EV-06 | Certification exception workflow | [Hamna's testing evidence](../Hamna/Testing) |
+| EV-07 | Accessibility evaluation | Not executed independently |
+| EV-08 | Independent regression output | [regression-unit-tests.txt](evidence/regression-unit-tests.txt) |
+| EV-09 | Regression script | [test_regression.py](test_regression.py) |
 
-From the repository root, retrieve the relevant branch information:
+## 8. Group integration evidence
+
+Hamna was responsible for running Camunda and the Python workers. Her Sprint 3 testing folder contains screenshots labelled as successful non-organic publication, invalid certification, certification correction, unavailable certification, certification timeout, available inventory, invalid dates, inventory correction, out-of-season inventory and zero stock scenarios. It also contains screenshots labelled as 42 passing business logic tests and six passing worker tests.
+
+These are supporting group artefacts, not tests I personally ran. I have not independently reproduced the live Camunda executions or verified every screenshot variable. I have kept the group results separate from my own unit test totals because the suites may overlap.
+
+## 9. LESP evaluation
+
+**Legal:** TC-01 shows that the missing-allergen validation weakness was corrected. The test does not prove the accuracy of producer declarations or full legal compliance. Authorisation remains unverified.
+
+**Ethical:** TC-09 provides limited evidence of consistent validation for equivalent inputs. It does not establish fairness across all producers. TC-08 and TC-16 support the decision to hold unverified organic listings rather than publish them.
+
+**Social:** The stock and seasonal checks support accurate availability decisions. Customer-facing accuracy, accessibility and reductions in food waste have not been independently demonstrated.
+
+**Professional:** Keeping the baseline failure, documenting DEF-01 and repeating the tests after the fix provides a reproducible record of the improvement. I retained the existing qualitative LESP risk scores because these tests do not quantify real-world residual risk.
+
+## 10. Reproducing the tests
+
+Run the following from the repository root. To reproduce the historical baseline, create the worktree if it does not already exist:
 
 ```bash
 git fetch --all
-```
-
-Create a separate worktree using the exact tested commit:
-
-```bash
 git worktree add --detach "../daesd-testing" c5478939927badc4636e928973dbf3d08682fd45
-```
-
-This step is only necessary if the testing worktree does not already exist.
-
-Execute the automated tests:
-
-```bash
 python3 "Sprint 3/Tomisin/test_baseline.py" "../daesd-testing/Sprint 2/Service Tasks and Business Logic"
 ```
 
-To save execution evidence:
+The expected historical result is 11 passes and one failure. To run the revised regression suite and save the output:
 
 ```bash
-python3 "Sprint 3/Tomisin/test_baseline.py" "../daesd-testing/Sprint 2/Service Tasks and Business Logic" 2>&1 | tee "Sprint 3/Tomisin/evidence/baseline-unit-tests.txt"
+python3 "Sprint 3/Tomisin/test_regression.py" "Sprint 2/Service Tasks and Business Logic" 2>&1 | tee "Sprint 3/Tomisin/evidence/regression-unit-tests.txt"
 ```
 
-The baseline execution produced 12 test results with one failure.
+My local run returned `Ran 14 tests in 0.001s` followed by `OK`. Future runs should record the exact tested commit using `git rev-parse HEAD`.
 
-## 11. Limitations
+## 11. Limitations and next steps
 
-- The tested implementation originates from Sprint 2.
-- The automated checks evaluate individual business logic functions.
-- Full Camunda process execution has not yet been independently verified.
-- Persistent data storage and customer-facing publication require additional verification.
-- Authentication, authorisation, accessibility and audit controls have not been fully evaluated.
-- Certification results are simulated.
-- The final Sprint 3 implementation requires regression and integration testing.
-- Passing unit-level checks does not demonstrate complete requirements satisfaction.
+The independent tests do not execute the live Camunda workflows. Certification is simulated, and persistent storage, customer-facing publication, automatic seasonal expiry, authentication, authorisation, accessibility and audit controls require further verification. For Task 2, I recommend checking these controls and repeating the integration tests whenever the service interfaces or process definitions change.
 
-## 12. AI Assistance Declaration
+## 12. Conclusion
 
-Generative AI was used to assist with drafting the automated testing script, structuring the test documentation and interpreting testing outcomes.
+My baseline testing identified a missing allergen validation check, with 11 out of 12 checks passing. After Hamna updated the service, I ran the revised regression suite and all 14 checks passed. The most useful outcome was being able to trace DEF-01 from the original requirement and LESP risk through to the correction and successful retest.
 
-The testing script was executed independently by the author against the identified repository commit. The recorded outcomes were obtained from actual local terminal execution.
+The results provide evidence that the tested business logic behaves as expected for the selected inputs. Together with the group's workflow evidence, they support Task 2 readiness, although the remaining integration and security controls still need verification.
 
-The original business logic implementation was not modified during independent testing.
+## 13. Internal references
 
-## 13. Conclusion
-
-Independent baseline testing was completed against the Sprint 2 business logic implementation.
-
-Of the 12 executed automated checks, 11 passed and one failed, producing a unit-level pass rate of 91.67%.
-
-The failed test identified a service-level allergen validation gap, directly supporting the requirements traceability and LESP risk evaluation.
-
-The successful checks provide preliminary evidence of correct business logic for selected product validation, certification, publication and inventory availability decisions.
-
-Final Task 2 integration readiness remains dependent on verification of the updated Sprint 3 implementation, regression testing and end-to-end process execution.
-
-## 14. Internal References
-
-- test-cases.md
-- traceability.md
-- LESP.md
-- test_baseline.py
-- evidence/baseline-unit-tests.txt
-- Group 31 Sprint 2 Service Tasks and Business Logic
-- Group 31 Sprint 3 Operational BPMN diagrams
+- [Test cases](test-cases.md)
+- [Requirements traceability](traceability.md)
+- [LESP evaluation](LESP.md)
+- [Task 2 readiness](task2-readiness.md)
+- [Business logic](../../Sprint%202/Service%20Tasks%20and%20Business%20Logic)
+- [Hamna's Sprint 3 testing evidence](../Hamna/Testing)

@@ -5,7 +5,7 @@
 **Use Case:** Producer Product Listing and Inventory Management  
 **Author:** Tomisin  
 **Date:** 2 December 2026  
-**Status:** Preliminary assessment
+**Status:** Final Sprint 3 assessment
 
 ## 1. Introduction
 
@@ -35,7 +35,7 @@ Although most requirements are represented in our models, I identified some area
 - How updated product availability is communicated to customers.
 - How pending certification cases are recovered or retried.
 - How seasonal availability is updated when a producer does not submit an inventory update.
-- Whether all required product fields are checked by the validation service.
+- Whether the remaining required product fields are checked by the validation service. Allergen validation has now been retested.
 
 These observations are recorded in `traceability.md`.
 
@@ -117,7 +117,7 @@ The main areas that need checking are:
 
 A mismatch between any of these components could prevent the process from completing, even if the individual Python functions work correctly.
 
-The final Sprint 3 implementation will need to be reviewed against these checks.
+In my final static review, the eight service task types matched the worker registrations, the stock variable was consistent and the correction tasks referenced the existing forms. This supports interface consistency, but does not replace live execution testing. The Sprint 3 BPMN versions should be used for deployment rather than the older versions with the same process IDs.
 
 ### 4.3 Integration with the wider marketplace
 
@@ -137,7 +137,7 @@ Reliable shared data storage and agreed interfaces will be important when these 
 
 ## 5. Independent Testing and Identified Issues
 
-To evaluate our existing business logic, I created an independent automated testing script using Python's unittest framework.
+To evaluate our existing business logic, I developed an independent automated testing script with AI assistance using Python's unittest framework.
 
 I tested the Sprint 2 implementation from Hamna's branch using a separate Git worktree. This allowed me to access and test the implementation without modifying my teammates' source code or affecting my own development branch.
 
@@ -176,7 +176,11 @@ The tests were executed twice and produced the same pass and fail outcomes. The 
 
 These results show that most of the tested baseline business logic behaved as expected. However, they do not confirm that the complete Camunda workflows are functioning correctly.
 
-The updated Sprint 3 implementation will need to be tested to determine whether the identified defect has been resolved.
+After Hamna updated the validation service, I ran my revised regression script locally against the combined implementation. All 14 checks passed, including TC-01. I therefore consider DEF-01 resolved at unit level. The revised suite uses improved test data and includes seasonal boundary checks, so its pass rate is not directly comparable with the original suite.
+
+The regression output is saved in `evidence/regression-unit-tests.txt`. The exact tested commit was not recorded in that output.
+
+Hamna also supplied group testing evidence for the Camunda workflows, including correction paths, certification exceptions and inventory availability. I did not personally execute those live workflows, so I have kept her evidence separate from my independent results. Certification timeout and unavailable-service checks in my suite cover downstream decisions only.
 
 ## 6. Integration Risks and LESP Considerations
 
@@ -184,9 +188,9 @@ Based on my model review and testing, I identified the following risks that shou
 
 | Risk | Priority | Recommended improvement |
 |---|---|---|
-| Inconsistent process variables | High | Agree field names and data types |
+| Inconsistent process variables | High | Retain the aligned interfaces and check them after changes |
 | Incorrect service task and worker connections | High | Verify service interfaces |
-| Incomplete product validation | High | Strengthen service-level validation |
+| Incomplete product validation | High | Retain the verified allergen check and review remaining fields |
 | Inconsistent listing and availability states | High | Check product eligibility before making it available |
 | Certification service failure | High | Provide suitable recovery and retry mechanisms |
 | Unverified persistent data storage | High | Establish reliable shared product records |
@@ -213,7 +217,7 @@ Accessible forms can help producers with different levels of technical experienc
 
 Maintaining clear documentation, testing evidence and version-controlled source code supports responsible software development.
 
-The failed allergen validation test demonstrates how LESP considerations can be connected to practical software testing rather than being treated only as theoretical concerns.
+The original failed allergen validation test and successful retest demonstrate how LESP considerations can be connected to practical software testing rather than being treated only as theoretical concerns.
 
 Further details are available in `LESP.md`.
 
@@ -228,12 +232,13 @@ However, several areas still require verification before the implementation can 
 | Stakeholder and process models | Available |
 | Requirements traceability | Completed with documented observations |
 | LESP evaluation | Completed with outstanding control verification |
-| Independent baseline testing | Completed |
-| Identified validation defect | Awaiting Sprint 3 verification |
-| Final form and process consistency | Pending |
-| Final service integration | Pending |
+| Independent baseline testing | Completed: 11 of 12 passed |
+| Independent regression testing | Completed: 14 of 14 passed |
+| Identified validation defect | Resolved at unit level |
+| Final form and process consistency | Static review completed |
+| Final service integration | Static interface review and supporting group evidence available |
 | Shared product data storage | Unverified |
-| End-to-end Camunda execution | Pending final verification |
+| End-to-end Camunda execution | Group evidence available; not independently reproduced |
 | Security and ownership controls | Unverified |
 | Task 2 integration dependencies | Identified |
 
@@ -241,11 +246,9 @@ However, several areas still require verification before the implementation can 
 
 Before completing Task 1:
 
-- Review the final Sprint 3 implementation.
-- Repeat the automated tests and investigate any failures.
-- Verify the connections between Camunda Forms, BPMN processes and Python workers.
-- Test both complete workflows, including alternative and exception paths.
-- Update the traceability and LESP documents using the final testing evidence.
+- Confirm that the final Sprint 3 BPMN versions are used in the group demonstration.
+- Keep the original baseline and revised regression evidence alongside the group workflow evidence.
+- Record the tested commit for future reproducibility and document any remaining limitations.
 
 During Task 2:
 
@@ -257,7 +260,7 @@ During Task 2:
 - Improve certification recovery and seasonal availability handling.
 - Continue automated regression testing as new functionality is introduced.
 
-My current assessment is that the existing components are suitable as a foundation for continued development, but full integration readiness depends on successful verification of the final Sprint 3 implementation.
+My assessment is that the existing components are suitable as a foundation for Task 2. The regression results and group evidence support this assessment, but shared storage, customer-facing availability, access controls, accessibility and audit records still need verification.
 
 ## 8. Conclusion
 
@@ -265,7 +268,7 @@ This assessment helped me understand how the different stages of our project con
 
 One of the main lessons from my independent testing was that a process can appear correct at the modelling stage while still containing weaknesses in its implementation.
 
-The allergen validation issue is an example of this. It shows why requirements traceability, LESP evaluation and practical testing need to be considered together.
+The allergen validation issue and its successful retest are an example of this. It shows why requirements traceability, LESP evaluation and practical testing need to be considered together.
 
 Our existing models, processes and services provide a starting point for Task 2. However, consistent interfaces, shared product information, reliable exception handling and further testing will be necessary to support successful integration with the wider marketplace.
 
@@ -282,3 +285,7 @@ Our existing models, processes and services provide a starting point for Task 2.
 - `test_baseline.py`
 - `evidence/baseline-unit-tests.txt`
 
+
+- `test_regression.py`
+- `evidence/regression-unit-tests.txt`
+- [Hamna’s group testing evidence](../Hamna/Testing)
