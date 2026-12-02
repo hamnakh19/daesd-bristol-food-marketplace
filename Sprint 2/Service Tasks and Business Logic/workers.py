@@ -1,9 +1,13 @@
+
 import asyncio
+from uuid import uuid4
 
 from camunda_orchestration_sdk import (
     CamundaAsyncClient,
     ConnectedJobContext,
     WorkerConfig,
+    MessagePublicationRequest,
+    MessagePublicationRequestVariables,
 )
 
 from validateProduct import validate_product
@@ -21,10 +25,50 @@ async def handle_validation(job: ConnectedJobContext):
     return result
 
 
-async def handle_certification(job: ConnectedJobContext):
-    result = verify_certification(job.variables.to_dict())
-    print("Certification result:", result)
-    return result
+async def handle_certification(job: ConnectedJobContext, client):
+    product = job.variables.to_dict()
+    request_id = str(uuid4())
+
+    print("Certification request ID:", request_id)
+
+    certificate = product.get("organicCertificationNumber")
+
+    if isinstance(certificate, str):
+       certificate = certificate.strip().upper()
+
+    # Simulate an external service that does not respond
+    if certificate == "ORG-TIMEOUT":
+        print("Simulated certification timeout")
+        return {
+            "verificationRequestId": request_id,
+            "certificationStatus": "REQUESTED"
+        }
+
+    # Simulate an unavailable certification service
+    if certificate == "ORG-UNAVAILABLE":
+        result = {"certificationStatus": "UNAVAILABLE"}
+    else:
+        result = verify_certification(product)
+
+    # Publish the certification response to Camunda
+    await client.publish_message(
+        data=MessagePublicationRequest(
+            name="organic-certification-result",
+            correlation_key=request_id,
+            message_id=request_id,
+            time_to_live=360000,
+            variables=MessagePublicationRequestVariables.from_dict(
+                result
+            )
+        )
+    )
+
+    print("Certification response published:", result)
+
+    return {
+        "verificationRequestId": request_id,
+        "certificationStatus": "REQUESTED"
+    }
 
 
 async def handle_pending(job: ConnectedJobContext):
@@ -57,7 +101,6 @@ async def handle_inventory_save(job: ConnectedJobContext):
     if not update_availability(product)["inventoryValid"]:
         raise ValueError("Invalid inventory update")
 
-    # Initial implementation: process variables only
     result = {
         "stockQuantity": product["stockQuantity"]
     }
@@ -67,13 +110,18 @@ async def handle_inventory_save(job: ConnectedJobContext):
 
 
 async def handle_available(job: ConnectedJobContext):
-    result = {
-        "availabilityStatus": "AVAILABLE",
-        "isAvailable": True
-    }
+    result = update_availability(job.variables.to_dict())
+
+    if (
+        not result["inventoryValid"]
+        or result["availabilityStatus"] != "AVAILABLE"
+    ):
+        raise ValueError("Product cannot be marked as available")
+
+    result["isAvailable"] = True
+
     print("Product available:", result)
     return result
-
 
 async def handle_unavailable(job: ConnectedJobContext):
     result = update_availability(job.variables.to_dict())
@@ -87,20 +135,23 @@ async def handle_unavailable(job: ConnectedJobContext):
 
 async def main():
 
-    workers = {
-    "brfn31-validate-product": handle_validation,
-    "brfn31-verify-organic-certification": handle_certification,
-    "brfn31-set-listing-pending": handle_pending,
-    "brfn31-publish-product": handle_publication,
-    "brfn31-validate-inventory-update": handle_inventory_validation,
-    "brfn31-save-inventory-update": handle_inventory_save,
-    "brfn31-set-product-available": handle_available,
-    "brfn31-set-product-unavailable": handle_unavailable
-}
-
     async with CamundaAsyncClient(
         configuration={"CAMUNDA_LOAD_ENVFILE": "true"}
     ) as client:
+
+        async def certification_worker(job: ConnectedJobContext):
+            return await handle_certification(job, client)
+
+        workers = {
+            "brfn31-validate-product": handle_validation,
+            "brfn31-verify-organic-certification": certification_worker,
+            "brfn31-set-listing-pending": handle_pending,
+            "brfn31-publish-product": handle_publication,
+            "brfn31-validate-inventory-update": handle_inventory_validation,
+            "brfn31-save-inventory-update": handle_inventory_save,
+            "brfn31-set-product-available": handle_available,
+            "brfn31-set-product-unavailable": handle_unavailable
+        }
 
         for job_type, handler in workers.items():
 
