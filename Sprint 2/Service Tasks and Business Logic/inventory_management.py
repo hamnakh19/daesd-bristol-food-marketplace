@@ -1,4 +1,5 @@
-from datetime import date
+
+from datetime import date, timedelta
 
 
 def update_availability(product):
@@ -42,40 +43,126 @@ def update_availability(product):
     }
 
 
-# Testing
+# Automated inventory tests
 if __name__ == "__main__":
 
-    # Test 1: Available product
-    print("Test 1:", update_availability({
+    today = date.today()
+    yesterday = today - timedelta(days=1)
+    tomorrow = today + timedelta(days=1)
+    next_week = today + timedelta(days=7)
+    last_week = today - timedelta(days=7)
+
+    valid_inventory = {
         "stockQuantity": 20,
-        "availabilityStartDate": "2026-01-01",
-        "availabilityEndDate": "2026-12-31"
-    }))
+        "availabilityStartDate": yesterday.isoformat(),
+        "availabilityEndDate": next_week.isoformat()
+    }
+
+    # Test 1: Available product
+    assert update_availability(valid_inventory) == {
+        "inventoryValid": True,
+        "availabilityStatus": "AVAILABLE"
+    }
 
     # Test 2: Out of stock
-    print("Test 2:", update_availability({
-        "stockQuantity": 0,
-        "availabilityStartDate": "2026-01-01",
-        "availabilityEndDate": "2026-12-31"
-    }))
+    assert update_availability({
+        **valid_inventory,
+        "stockQuantity": 0
+    }) == {
+        "inventoryValid": True,
+        "availabilityStatus": "OUT_OF_STOCK"
+    }
 
-    # Test 3: Outside season
-    print("Test 3:", update_availability({
-        "stockQuantity": 15,
-        "availabilityStartDate": "2026-01-01",
-        "availabilityEndDate": "2026-03-31"
-    }))
+    # Test 3: Season has ended
+    assert update_availability({
+        **valid_inventory,
+        "availabilityStartDate": last_week.isoformat(),
+        "availabilityEndDate": yesterday.isoformat()
+    }) == {
+        "inventoryValid": True,
+        "availabilityStatus": "OUT_OF_SEASON"
+    }
 
-    # Test 4: Invalid stock
-    print("Test 4:", update_availability({
-        "stockQuantity": -5,
-        "availabilityStartDate": "2026-01-01",
-        "availabilityEndDate": "2026-12-31"
-    }))
+    # Test 4: Negative stock
+    assert update_availability({
+        **valid_inventory,
+        "stockQuantity": -5
+    }) == {
+        "inventoryValid": False,
+        "availabilityStatus": "INVALID_STOCK"
+    }
 
-    # Test 5: Invalid seasonal dates
-    print("Test 5:", update_availability({
-        "stockQuantity": 10,
-        "availabilityStartDate": "2026-12-31",
-        "availabilityEndDate": "2026-01-01"
-    }))
+    # Test 5: Reversed seasonal dates
+    assert update_availability({
+        **valid_inventory,
+        "availabilityStartDate": next_week.isoformat(),
+        "availabilityEndDate": yesterday.isoformat()
+    }) == {
+        "inventoryValid": False,
+        "availabilityStatus": "INVALID_DATES"
+    }
+
+    # Test 6: Season has not started
+    assert update_availability({
+        **valid_inventory,
+        "availabilityStartDate": tomorrow.isoformat()
+    }) == {
+        "inventoryValid": True,
+        "availabilityStatus": "OUT_OF_SEASON"
+    }
+
+    # Test 7: Missing stock quantity
+    missing_stock = valid_inventory.copy()
+    del missing_stock["stockQuantity"]
+
+    assert update_availability(missing_stock) == {
+        "inventoryValid": False,
+        "availabilityStatus": "INVALID_STOCK"
+    }
+
+    # Test 8: Fractional stock quantity
+    assert update_availability({
+        **valid_inventory,
+        "stockQuantity": 2.5
+    }) == {
+        "inventoryValid": False,
+        "availabilityStatus": "INVALID_STOCK"
+    }
+
+    # Test 9: Invalid date format
+    assert update_availability({
+        **valid_inventory,
+        "availabilityStartDate": "invalid-date"
+    }) == {
+        "inventoryValid": False,
+        "availabilityStatus": "INVALID_DATES"
+    }
+
+    # Test 10: Missing availability date
+    missing_date = valid_inventory.copy()
+    del missing_date["availabilityEndDate"]
+
+    assert update_availability(missing_date) == {
+        "inventoryValid": False,
+        "availabilityStatus": "INVALID_DATES"
+    }
+
+    # Test 11: Availability starts today
+    assert update_availability({
+        **valid_inventory,
+        "availabilityStartDate": today.isoformat()
+    }) == {
+        "inventoryValid": True,
+        "availabilityStatus": "AVAILABLE"
+    }
+
+    # Test 12: Availability ends today
+    assert update_availability({
+        **valid_inventory,
+        "availabilityEndDate": today.isoformat()
+    }) == {
+        "inventoryValid": True,
+        "availabilityStatus": "AVAILABLE"
+    }
+
+    print("All 12 inventory management tests passed.")

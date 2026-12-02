@@ -1,7 +1,4 @@
 
-#For validation, my code checks whether the product has a valid name, a positive price and a non-negative stock quantity.
-#  I tested this using valid product information, an invalid price and a negative stock quantity.
-#hese tests help me check that the individual business rules behave as expected before they're integrated into the workflow.
 def validate_product(product):
 
     # Check the product name
@@ -24,29 +21,96 @@ def validate_product(product):
         and stock >= 0
     )
 
-    # Check whether everything is valid
-    product_valid = name_valid and price_valid and stock_valid
+    # Server-side allergen validation
+    # Prevent products with missing allergen information
+    # from progressing to publication.
+    allergens = product.get("allergenInformation")
+    allergens_valid = (
+        isinstance(allergens, str)
+        and bool(allergens.strip())
+        and len(allergens) <= 500
+    )
+
+    # Check whether all business rules are satisfied
+    product_valid = (
+        name_valid
+        and price_valid
+        and stock_valid
+        and allergens_valid
+    )
 
     return {"productValid": product_valid}
 
 
-# Test 1: Valid product
-print("Test 1:", validate_product({
-    "productName": "Carrots",
-    "productPrice": 3.50,
-    "stockQuantity": 20
-}))
+# Automated validation tests
+if __name__ == "__main__":
 
-# Test 2: Invalid price
-print("Test 2:", validate_product({
-    "productName": "Carrots",
-    "productPrice": -2,
-    "stockQuantity": 20
-}))
+    valid_product = {
+        "productName": "Carrots",
+        "productPrice": 3.50,
+        "stockQuantity": 20,
+        "allergenInformation": "None"
+    }
 
-# Test 3: Invalid stock
-print("Test 3:", validate_product({
-    "productName": "Potatoes",
-    "productPrice": 2.50,
-    "stockQuantity": -5
-}))
+    # Test 1: Valid product
+    assert validate_product(valid_product) == {
+        "productValid": True
+    }
+
+    # Test 2: Invalid price
+    assert validate_product({
+        **valid_product,
+        "productPrice": -2
+    }) == {"productValid": False}
+
+    # Test 3: Invalid stock
+    assert validate_product({
+        **valid_product,
+        "stockQuantity": -5
+    }) == {"productValid": False}
+
+    # Test 4: Missing allergen information
+    missing_allergens = valid_product.copy()
+    del missing_allergens["allergenInformation"]
+
+    assert validate_product(missing_allergens) == {
+        "productValid": False
+    }
+
+    # Test 5: Empty allergen information
+    assert validate_product({
+        **valid_product,
+        "allergenInformation": ""
+    }) == {"productValid": False}
+
+    # Test 6: Whitespace-only allergen information
+    assert validate_product({
+        **valid_product,
+        "allergenInformation": "   "
+    }) == {"productValid": False}
+
+    # Test 7: Null allergen information
+    assert validate_product({
+        **valid_product,
+        "allergenInformation": None
+    }) == {"productValid": False}
+
+    # Test 8: Declared allergens
+    assert validate_product({
+        **valid_product,
+        "allergenInformation": "Milk, eggs"
+    }) == {"productValid": True}
+
+    # Test 9: Allergen information exceeds maximum length
+    assert validate_product({
+        **valid_product,
+        "allergenInformation": "A" * 501
+    }) == {"productValid": False}
+
+    # Test 10: Incorrect allergen data type
+    assert validate_product({
+        **valid_product,
+        "allergenInformation": 123
+    }) == {"productValid": False}
+
+    print("All 10 product validation tests passed.")

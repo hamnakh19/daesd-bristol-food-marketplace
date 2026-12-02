@@ -1,31 +1,43 @@
+
+# Simulated organic certification registry
+CERTIFICATION_REGISTRY = {
+    "ORG-001": "VALID",
+    "ORG-002": "INVALID"
+}
+
+
 def verify_certification(product):
+    certificate = product.get("organicCertificationNumber")
 
-    # Obtain simulated certification result
-    result = product.get("verificationResult")
+    if not isinstance(certificate, str) or not certificate.strip():
+        return {"certificationStatus": "INVALID"}
 
-    if result == "VALID":
-        status = "VALID"
+    certificate = certificate.strip().upper()
 
-    elif result == "INVALID":
-        status = "INVALID"
-
-    else:
-        status = "UNAVAILABLE"
+    status = CERTIFICATION_REGISTRY.get(certificate, "INVALID")
 
     return {"certificationStatus": status}
 
 
-# Test 1: Valid certification
-print("Test 1:", verify_certification({
-    "verificationResult": "VALID"
-}))
+if __name__ == "__main__":
+    assert verify_certification({
+        "organicCertificationNumber": "ORG-001"
+    }) == {"certificationStatus": "VALID"}
 
-# Test 2: Invalid certification
-print("Test 2:", verify_certification({
-    "verificationResult": "INVALID"
-}))
+    assert verify_certification({
+        "organicCertificationNumber": "ORG-002"
+    }) == {"certificationStatus": "INVALID"}
 
-# Test 3: Verification unavailable
-print("Test 3:", verify_certification({
-    "verificationResult": "UNAVAILABLE"
-}))
+    assert verify_certification({
+        "organicCertificationNumber": "UNKNOWN"
+    }) == {"certificationStatus": "INVALID"}
+
+    assert verify_certification({
+        "organicCertificationNumber": ""
+    }) == {"certificationStatus": "INVALID"}
+
+    assert verify_certification({}) == {
+        "certificationStatus": "INVALID"
+    }
+
+    print("All 5 certification tests passed.")
