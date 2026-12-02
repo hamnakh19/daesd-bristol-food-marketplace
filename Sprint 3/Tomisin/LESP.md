@@ -141,6 +141,33 @@ If the verification service is simulated for the assessment, successful executio
 
 **Related requirements:** REQ-04, REQ-05, REQ-12.
 
+### Independent Baseline Testing and LESP Evidence
+
+On 2 December 2026, independent automated testing was performed against the Sprint 2 business logic implementation at commit `c5478939927badc4636e928973dbf3d08682fd45`.
+
+A total of 12 automated unit-level checks were executed, with 11 passing and one failing.
+
+| Risk | Testing evidence | Evaluation |
+|---|---|---|
+| R01 – Missing or incorrect allergen information | TC-01 failed | Service-level validation gap identified |
+| R02 – Unauthorised access | TC-02 not executed | Control effectiveness unverified |
+| R03 – False organic claims | TC-03 and TC-13 passed | Preliminary evidence of correct simulated certification decisions |
+| R04 – Incorrect stock and seasonal availability | TC-04–TC-07 passed | Preliminary evidence of correct inventory business logic |
+| R05 – Certification service failure | TC-08 passed | Unavailable certification decision supported; timeout recovery unverified |
+| R06 – Unfair automated decisions | TC-09 passed | Limited evidence of consistent validation |
+| R07 – Inaccessible forms | TC-10 not executed | Accessibility requires further evaluation |
+| R08 – Insufficient testing | 12 automated checks executed | Partial mitigation through independent testing |
+| R09 – Documentation and integration | Versioned testing documentation produced | Partial mitigation; integration verification remains outstanding |
+| R10 – Insufficient audit records | TC-11 not executed | Audit controls require verification |
+
+The failed allergen validation test has been recorded as DEF-01 in test-results.md.
+
+This finding demonstrates that form-level validation should be supported by appropriate service-level validation to prevent incomplete information from progressing through the system.
+
+Existing risk scores remain unchanged because the baseline results do not establish the effectiveness of controls across the final integrated Sprint 3 implementation.
+
+**Supporting evidence:** test-results.md, test_baseline.py and evidence/baseline-unit-tests.txt.
+
 ## 4. Ethical Considerations
 
 ### 4.1 E1 – Honesty and Transparency
