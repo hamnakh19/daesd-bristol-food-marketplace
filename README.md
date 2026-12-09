@@ -5,6 +5,19 @@
 **Assessment:** Task 1 | **Group:** 31  
 **Use Case 1:** Producer Product Listing and Inventory Management
 
+### Project Management and Collaboration Platforms
+
+The group used Notion, Jira and GitHub to support sprint planning,
+task allocation, progress monitoring, team collaboration and
+version control throughout Task 1.
+
+| Platform | Purpose | Link |
+| --- | --- | --- |
+| Notion – Sprint 1 | Initial project planning, backlog and task management | https://app.notion.com/p/dDAESD-Group-31-406bc5ff102a80e6a96aca46c8bd5554?source=copy_link |
+| Jira – Sprint 2 | Sprint planning, task allocation and progress tracking |  https://daesd.atlassian.net/jira/software/projects/KAN/list?jql=project%20%3D%20KAN%20ORDER%20BY%20cf%5B10019%5D%20ASC |
+| GitHub | Version control, collaboration and technical documentation | [View Group 31 Repository](https://github.com/hamnakh19/daesd-bristol-food-marketplace) |
+
+
 ## 1. Project overview
 
 Our project focuses on helping local food producers list their products and maintain accurate stock and seasonal availability information on the Bristol Regional Food Network marketplace. Across three sprints, we developed business and requirements models, executable business processes, Camunda Forms and Python service workers, and evaluated the implementation through testing and legal, ethical, social and professional (LESP) considerations.

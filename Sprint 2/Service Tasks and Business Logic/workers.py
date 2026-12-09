@@ -15,7 +15,7 @@ from publishProduct import publish_product
 from verify_certification import verify_certification
 from pending_verification import mark_pending_verification
 from inventory_management import update_availability
-
+from database import initialise_database, save_product, update_inventory
 
 # Product listing workers
 
@@ -78,13 +78,20 @@ async def handle_pending(job: ConnectedJobContext):
 
 
 async def handle_publication(job: ConnectedJobContext):
-    result = publish_product(job.variables.to_dict())
+    product = job.variables.to_dict()
+    result = publish_product(product)
 
     if result["listingStatus"] != "PUBLISHED":
         raise ValueError("Product cannot be published")
 
+    product_id = save_product(product)
+    result["productId"] = product_id
+
+    print("Product saved to database:", product_id)
     print("Publication:", result)
+
     return result
+
 
 
 # Inventory management workers
@@ -95,18 +102,27 @@ async def handle_inventory_validation(job: ConnectedJobContext):
     return result
 
 
+
+
+
 async def handle_inventory_save(job: ConnectedJobContext):
     product = job.variables.to_dict()
 
     if not update_availability(product)["inventoryValid"]:
         raise ValueError("Invalid inventory update")
 
+    saved_product = update_inventory(product)
+
     result = {
-        "stockQuantity": product["stockQuantity"]
+        "productId": saved_product["product_id"],
+        "stockQuantity": saved_product["stock_quantity"],
+        "availabilityStatus": saved_product["availability_status"]
     }
 
-    print("Inventory process variables updated:", result)
+    print("Inventory saved to database:", result)
+
     return result
+
 
 
 async def handle_available(job: ConnectedJobContext):
@@ -134,6 +150,9 @@ async def handle_unavailable(job: ConnectedJobContext):
 # Worker registration
 
 async def main():
+        
+    initialise_database()
+    print("Marketplace database ready.")
 
     async with CamundaAsyncClient(
         configuration={"CAMUNDA_LOAD_ENVFILE": "true"}

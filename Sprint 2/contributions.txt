@@ -1,0 +1,70 @@
+DAESD – Task 1: Sprint 2
+
+Project: Bristol Regional Food Network Marketplace  
+Use Case: Producer Product Listing and Inventory Management  
+Group: 31
+
+1. Group Members and Contributions
+
+Tomisin Layode - 24024995*
+
+Responsibility: Strategic Dependency (SD) and Strategic Rationale (SR) Modelling
+
+- Identified the main actors involved in the use case: Producer, Marketplace System, Customer and Organic Certification Verification Service.
+- Developed the Strategic Dependency (SD) model using piStar.
+- Modelled the goal and resource dependencies between the actors.
+- Developed the Strategic Rationale (SR) model, representing internal goals, tasks, resources and quality requirements.
+- Used refinement and contribution links to represent how goals are achieved and how tasks support quality requirements.
+- Updated the SD model following lecturer feedback by adding two Quality (soft-goal) dependencies.
+- Prepared the models for integration with the group's BPMN workflows.
+
+
+Khadija Nisar - 24024786
+
+Responsibility: Operational BPMN Modelling
+- Created two Operational BPMN models using Camunda Web Modeler: Product Listing and Validation, and Inventory and Seasonal Availability Management.- Added tasks, decision gateways, correction loops and merging gateways, and fixed the modelling warnings.- Reviewed the i* SD and SR models created by another group member to identify stakeholder requirements and dependencies.- Connected these requirements to the Strategic BPMN and my two Operational BPMNs, and created a traceability table to show how the models connect.
+
+
+Tahiyah Begum Pir - 24020023
+
+Responsibility: Initial Camunda Implementation and Forms
+
+- Worked on the Camunda implementation of the product listing and inventory management workflows.
+- Created and configured the Product Listing Form and Inventory Update Form.
+- Configured form fields, validation and conditional organic certification input.
+- Connected the forms to their respective BPMN user tasks.
+- Tested form inputs and validation, and documented testing evidence.
+- Organised project files and testing evidence for the Sprint 2 repository.
+
+Hamna Khan - 23032525
+
+Responsibility: Service Tasks and Business Logic
+
+- Implemented Python service tasks and business logic for product listing, organic certification and inventory management.- Integrated Camunda job workers, process variables and gateway conditions to automate BPMN workflows.- Conducted unit and integration testing, including successful and alternative execution pathways.- Managed GitHub version control, Jira task updates and testing evidence to demonstrate implementation progress and traceability.
+2. Group Collaboration
+
+The group divided Sprint 2 responsibilities across requirements modelling, operational process design and initial workflow implementation.
+
+The SD and SR models identify stakeholder dependencies and goals. The operational BPMN diagrams describe the workflows, while the Camunda implementation translates the processes into executable behaviour.
+
+Sprint progress and individual responsibilities were tracked using the group's Jira board and GitHub repository.
+
+3. Evidence
+
+GITHUB REPOSITORY
+https://github.com/hamnakh19/daesd-bristol-food-marketplace.git 
+
+
+PROJECT MANAGEMENT BOARD (JIRA)
+https://daesd.atlassian.net/jira/software/projects/KAN/summary?atlOrigin=eyJpIjoiNjI4MDZkMzg5NzZmNDA0NGFkYjU0ODQ0OGRjODRlMjUiLCJwIjoiaiJ9
+
+
+
+SPRINT 2 WORK
+- Strategic Dependency (SD) model
+- Strategic Rationale (SR) model
+- Product Listing and Validation BPMN
+- Inventory and Seasonal Availability BPMN
+- Initial Camunda implementation
+- Sprint planning, task allocation and progress tracking
+
