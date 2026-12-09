@@ -2,3 +2,8 @@
 .env
 __pycache__/
 *.pyc
+# Local SQLite database
+marketplace.db
+marketplace.db-journal
+marketplace.db-wal
+marketplace.db-shm
