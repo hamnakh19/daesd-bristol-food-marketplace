@@ -13,9 +13,8 @@ version control throughout Task 1.
 
 | Platform | Purpose | Link |
 | --- | --- | --- |
-| Notion – Sprint 1 | Initial project planning, backlog and task management | [View Sprint 1 Notion Board] https://app.notion.com/p/dDAESD-Group-31-406bc5ff102a80e6a96aca46c8bd5554?source=copy_link |
-| Jira – Sprint 2 | Sprint planning, task allocation and progress tracking | [View Sprint 2 Jira Board] https://daesd.atlassian.net/jira/software/projects/KAN/list?jql=project%20%3D%20KAN%20ORDER%20BY%20cf%5B10019%5D%20ASC |
-| Jira – Sprint 3 | Implementation planning, task tracking and sprint completion | [View Sprint 3 Jira Board] https://daesd.atlassian.net/jira/software/projects/G3S3/list?jql=project%20%3D%20G3S3%20ORDER%20BY%20cf%5B10019%5D%20ASC |
+| Notion – Sprint 1 | Initial project planning, backlog and task management | https://app.notion.com/p/dDAESD-Group-31-406bc5ff102a80e6a96aca46c8bd5554?source=copy_link |
+| Jira – Sprint 2 | Sprint planning, task allocation and progress tracking |  https://daesd.atlassian.net/jira/software/projects/KAN/list?jql=project%20%3D%20KAN%20ORDER%20BY%20cf%5B10019%5D%20ASC |
 | GitHub | Version control, collaboration and technical documentation | [View Group 31 Repository](https://github.com/hamnakh19/daesd-bristol-food-marketplace) |
 
 
