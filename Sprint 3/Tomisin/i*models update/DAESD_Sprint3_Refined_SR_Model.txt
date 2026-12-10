@@ -1,0 +1,1603 @@
+{
+  "actors": [
+    {
+      "id": "1f29e2db-2143-4cb9-9f15-f0d558b4ce24",
+      "text": "Organic Certification Verification Service",
+      "type": "istar.Actor",
+      "x": 1866,
+      "y": 383,
+      "customProperties": {
+        "Description": "external service responsible for checking the validity of organic certification claims submitted by producers. It provides verification results to the Marketplace System to support product listing validation"
+      },
+      "nodes": [
+        {
+          "id": "5801e806-7188-4961-8a6a-3e0412a726a7",
+          "text": "Organic Certification Status Verified",
+          "type": "istar.Goal",
+          "x": 1916,
+          "y": 422,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "6a71c759-95e9-4293-bb64-197a80be7c5d",
+          "text": "Verify Organic Certification",
+          "type": "istar.Task",
+          "x": 1866,
+          "y": 531,
+          "customProperties": {
+            "Description": "checking whether an organic certificate is valid"
+          }
+        },
+        {
+          "id": "bdef909c-1622-4d18-a3eb-06fdbdcdd81b",
+          "text": "Organic Certification Verification Result",
+          "type": "istar.Resource",
+          "x": 2040,
+          "y": 530,
+          "customProperties": {
+            "Description": "the result of checking an organic certificate, such as whether it is valid, invalid, or expired.\n\nIt also relates to the SD model, where the Marketplace System depends on the external service for the verification result."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "text": "Marketplace System",
+      "type": "istar.Actor",
+      "x": 1210,
+      "y": 743,
+      "customProperties": {
+        "Description": "Represents the Bristol Regional Food Network marketplace system responsible for validating product listings, managing product publication, processing inventory updates and determining product availability based on stock levels and seasonal conditions."
+      },
+      "nodes": [
+        {
+          "id": "264af993-283e-440e-b439-b7ce52587e00",
+          "text": "Valid Product Listing Published",
+          "type": "istar.Goal",
+          "x": 1540,
+          "y": 758,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "afd9d398-4f93-40bc-978b-2217cf22e291",
+          "text": "Validate Product Information",
+          "type": "istar.Task",
+          "x": 1494,
+          "y": 883,
+          "customProperties": {
+            "Description": "the system checks required product details, including name, description, category, price, quantity and seasonal information"
+          }
+        },
+        {
+          "id": "3a7a8918-b0fa-4828-842c-a97c20381cf7",
+          "text": "Publish Approved Listing",
+          "type": "istar.Task",
+          "x": 1855,
+          "y": 845,
+          "customProperties": {
+            "Description": "The Marketplace System publishes a product listing after the required product information has passed validation and any applicable organic certification checks have succeeded"
+          }
+        },
+        {
+          "id": "6ed5ff4c-f0e2-4a09-b88a-794853d60152",
+          "text": "Check Organic Certification If Applicable",
+          "type": "istar.Task",
+          "x": 1871,
+          "y": 982,
+          "customProperties": {
+            "Description": "system checks whether a product makes an organic claim and requests certification verification from the external service only when necessary. A failed verification must prevent an unverified organic claim from being published"
+          }
+        },
+        {
+          "id": "43bd6c03-7ac1-4424-90b3-e8331e24de97",
+          "text": "Organic Claim Requirements Satisfied",
+          "type": "istar.Goal",
+          "x": 1609,
+          "y": 976,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "8696bf78-b451-49b2-8fda-6ab3bb015b36",
+          "text": "Product Availability Correctly Updated",
+          "type": "istar.Goal",
+          "x": 1604,
+          "y": 1153,
+          "customProperties": {
+            "Description": "The Marketplace System aims to maintain correct product availability based on updated stock quantities and seasonal conditions, ensuring that unavailable products cannot be purchased"
+          }
+        },
+        {
+          "id": "a8d59a72-4530-44dc-9d02-10390fadfa72",
+          "text": "Validate Inventory Update",
+          "type": "istar.Task",
+          "x": 1490,
+          "y": 1245,
+          "customProperties": {
+            "Description": "the system checks submitted stock quantities and seasonal information before accepting an inventory update. For example, negative stock quantities should not be accepted."
+          }
+        },
+        {
+          "id": "3c6aec02-7f08-439f-b152-3a8589817422",
+          "text": "Determine Product Availability",
+          "type": "istar.Task",
+          "x": 1801,
+          "y": 1261,
+          "customProperties": {
+            "Description": "the system uses stock quantity and seasonal conditions to decide whether a product is available."
+          }
+        },
+        {
+          "id": "11bafcd5-6318-4d2e-94d9-2060799d1972",
+          "text": "Update Product Availability Status",
+          "type": "istar.Task",
+          "x": 1645,
+          "y": 1292,
+          "customProperties": {
+            "Description": "the system records the calculated availability status so customers see the correct information."
+          }
+        },
+        {
+          "id": "a55c9ee8-752d-4d8e-9c69-3d2f200ed660",
+          "text": "Accurate Product Availability Information",
+          "type": "istar.Quality",
+          "x": 1658,
+          "y": 1427,
+          "customProperties": {
+            "Description": "Ensures that the product availability displayed by the Marketplace System accurately reflects validated stock quantities and seasonal conditions. Products with zero stock or outside their season must be marked unavailable."
+          }
+        },
+        {
+          "id": "9430768c-24e0-46b2-8dda-00fb3663420a",
+          "text": "Reliable Product Listings",
+          "type": "istar.Quality",
+          "x": 1693,
+          "y": 883,
+          "customProperties": {
+            "Description": "Product listings should contain valid, complete and trustworthy information, including appropriate verification of organic certification claims."
+          }
+        },
+        {
+          "id": "3f39546f-3745-4a9d-9cb0-60af0d58688d",
+          "text": "Allergen Information Available to Customers",
+          "type": "istar.Goal",
+          "x": 1684,
+          "y": 757,
+          "customProperties": {
+            "Description": "The Marketplace System aims to make relevant allergen information available to customers before purchasing, supporting food safety, legal responsibilities and informed purchasing decisions."
+          }
+        },
+        {
+          "id": "37625cd8-75a4-4ea6-888d-64b99813dc93",
+          "text": "Validate Allergen Information",
+          "type": "istar.Task",
+          "x": 1264,
+          "y": 900,
+          "customProperties": {
+            "Description": "The Marketplace System checks that required allergen information is present and meets the defined validation requirements before approving a product listing."
+          }
+        },
+        {
+          "id": "9af0926d-f85c-4152-be4f-387fece2335c",
+          "text": "Display Allergen Information",
+          "type": "istar.Task",
+          "x": 1939,
+          "y": 754,
+          "customProperties": {
+            "Description": "The Marketplace System presents relevant allergen information alongside published product listings, enabling customers to make informed purchasing decisions before placing an order."
+          }
+        },
+        {
+          "id": "dd370e5d-9ba2-416b-900b-b9c1df4bb5df",
+          "text": "Allergen Information",
+          "type": "istar.Resource",
+          "x": 2244,
+          "y": 861,
+          "customProperties": {
+            "Description": "Contains allergen information supplied by the Producer and checked against the Marketplace System's validation requirements for presentation to customers before purchasing."
+          }
+        },
+        {
+          "id": "8a9f54b4-7ed4-407d-9c39-a27fc85e5b90",
+          "text": "Accurate Allergen Information",
+          "type": "istar.Quality",
+          "x": 1995,
+          "y": 846,
+          "customProperties": {
+            "Description": "Allergen information presented to customers should be accurate, complete and reliable to support food safety, informed purchasing decisions and customer trust."
+          }
+        },
+        {
+          "id": "eeb5c39a-49e3-4d76-9e6e-58bc1067b11e",
+          "text": "Protect Personal Information",
+          "type": "istar.Goal",
+          "x": 2034,
+          "y": 1026,
+          "customProperties": {
+            "Description": "The Marketplace System aims to protect Producer and Customer personal information against unauthorised access, unnecessary collection, disclosure and misuse in accordance with applicable data protection requirements."
+          }
+        },
+        {
+          "id": "28314e25-67ea-46e8-804e-794d006ace79",
+          "text": "Minimise Personal Data Collection",
+          "type": "istar.Task",
+          "x": 2253,
+          "y": 1026,
+          "customProperties": {
+            "Description": "The Marketplace System collects and retains only the personal information necessary to fulfil legitimate business requirements. Future payment processing should avoid unnecessary collection and storage of customer card details."
+          }
+        },
+        {
+          "id": "58338565-26ed-4bb3-a75f-cd9dec0f88d8",
+          "text": "Secure Handling of Personal Information",
+          "type": "istar.Quality",
+          "x": 1962,
+          "y": 1127,
+          "customProperties": {
+            "Description": "Producer and Customer personal information should be handled securely, protected against unauthorised access and limited to what is necessary for legitimate business purposes."
+          }
+        },
+        {
+          "id": "082dba07-dfae-4802-82d8-416663cbd6b4",
+          "text": "Accessible Product Management",
+          "type": "istar.Quality",
+          "x": 1210,
+          "y": 1066,
+          "customProperties": {
+            "Description": "The Marketplace System should provide accessible, understandable and user-friendly product listing and inventory management interfaces that support Producers with different accessibility needs and levels of digital literacy."
+          }
+        },
+        {
+          "id": "9ac55722-ab28-4a23-8a44-cc889e5199d5",
+          "text": "Accessible Product Information",
+          "type": "istar.Quality",
+          "x": 2258,
+          "y": 929,
+          "customProperties": {
+            "Description": "Product, allergen and availability information should be presented in a clear, accessible and understandable format to support customers with different accessibility needs and levels of digital literacy."
+          }
+        },
+        {
+          "id": "d41ad5ea-c529-4bda-9613-b4dbac3d107d",
+          "text": "Reliable Organic Certification Information",
+          "type": "istar.Quality",
+          "x": 1616,
+          "y": 1076,
+          "customProperties": {
+            "Description": "Organic certification information should be reliable and supported by appropriate verification to prevent misleading organic claims. Products with unverified organic claims should remain unpublished until verification requirements are satisfied."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ef38574b-a7e2-4147-8ef6-35de50d30f93",
+      "text": "Producer ",
+      "type": "istar.Actor",
+      "x": 312,
+      "y": 36,
+      "customProperties": {
+        "Description": "Represents a local farmer or food supplier who submits product information, manages stock quantities and updates seasonal availability through the Bristol Regional Food Network marketplace."
+      },
+      "nodes": [
+        {
+          "id": "592401ec-c67f-448e-bf17-4f122e88411e",
+          "text": "Products Successfully Listed and Maintained",
+          "type": "istar.Goal",
+          "x": 408,
+          "y": 52,
+          "customProperties": {
+            "Description": "The Producer aims to publish valid product listings on the Bristol Regional Food Network marketplace and maintain accurate stock quantities and seasonal availability information."
+          }
+        },
+        {
+          "id": "4bf7fd62-0724-432b-93e7-36c123300001",
+          "text": "Product Listings Successfully Published",
+          "type": "istar.Goal",
+          "x": 318,
+          "y": 160,
+          "customProperties": {
+            "Description": "The Producer aims to submit complete and accurate product details so that valid product listings can be approved and published by the Marketplace System."
+          }
+        },
+        {
+          "id": "c4353761-6b80-41be-82de-825d3723f87b",
+          "text": "Product Information Kept Up to Date",
+          "type": "istar.Goal",
+          "x": 699,
+          "y": 186,
+          "customProperties": {
+            "Description": "The Producer aims to maintain accurate product stock quantities and seasonal availability information by submitting updates whenever product conditions change."
+          }
+        },
+        {
+          "id": "4613a2d7-f00c-4521-b885-94b1296d1bb7",
+          "text": "Provide Product Information",
+          "type": "istar.Task",
+          "x": 313,
+          "y": 318,
+          "customProperties": {
+            "Description": "The Producer provides the required product details, including name, description, category, price, quantity, seasonal availability, farm origin and relevant certification information."
+          }
+        },
+        {
+          "id": "40f5b034-2b3d-45b6-947e-fd775da174fa",
+          "text": "Update Inventory and Seasonal Availability",
+          "type": "istar.Task",
+          "x": 776,
+          "y": 444,
+          "customProperties": {
+            "Description": "This Task represents the Producer actively providing updated inventory and seasonal details to the Marketplace System."
+          }
+        },
+        {
+          "id": "32af6bb2-7ca8-4d2c-be2a-ce0b2ed412a9",
+          "text": "Product Details",
+          "type": "istar.Resource",
+          "x": 453,
+          "y": 214,
+          "customProperties": {
+            "Description": "product information the Producer prepares, including the product name, description, category, price, quantity, farm origin and relevant certification details"
+          }
+        },
+        {
+          "id": "b5d48be4-37f7-4a0a-9c01-e79c64ade25a",
+          "text": "Stock and Seasonal Availability Details",
+          "type": "istar.Resource",
+          "x": 869,
+          "y": 221,
+          "customProperties": {
+            "Description": "the stock quantity and seasonal availability information that the Producer prepares when updating a product."
+          }
+        },
+        {
+          "id": "4b667223-6164-421e-8de7-b950e25429a0",
+          "text": "Accurate and Up-to-Date Product Information",
+          "type": "istar.Quality",
+          "x": 413,
+          "y": 497,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "3ba3570e-ada1-432e-8727-4f1fd1caec13",
+          "text": "Provide Allergen Information",
+          "type": "istar.Task",
+          "x": 468,
+          "y": 318,
+          "customProperties": {
+            "Description": "The Producer provides relevant allergen information as part of the product listing process to support food safety, product validation and informed customer purchasing decisions."
+          }
+        },
+        {
+          "id": "158b6816-da79-4f25-93c3-8a724965be15",
+          "text": "Product Allergen Details",
+          "type": "istar.Resource",
+          "x": 598,
+          "y": 227,
+          "customProperties": {
+            "Description": "Contains the relevant allergen declarations supplied by the Producer to support product validation, food safety and informed customer purchasing decisions."
+          }
+        },
+        {
+          "id": "e3f177d3-2e92-4c73-8fbc-459e5de9cdb3",
+          "text": "Accurate Allergen Declarations",
+          "type": "istar.Quality",
+          "x": 628,
+          "y": 344,
+          "customProperties": {
+            "Description": "The Producer should provide truthful, accurate and complete allergen declarations to support food safety, regulatory responsibilities and informed customer purchasing decisions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "text": "Customer",
+      "type": "istar.Actor",
+      "x": 110,
+      "y": 1462,
+      "customProperties": {
+        "Description": "customer who browses locally produced food and relies on the Marketplace System to display product information and current availability before making a purchasing decision"
+      },
+      "nodes": [
+        {
+          "id": "cd5d350b-8804-4e42-8cb4-c7e48f56e10a",
+          "text": "Available Products Identified",
+          "type": "istar.Goal",
+          "x": 195,
+          "y": 1481,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "4fcb5821-923d-4304-aec3-ef5f10179439",
+          "text": "Browse Available Products",
+          "type": "istar.Task",
+          "x": 140,
+          "y": 1582,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "ca552ea3-1843-4824-a486-4b868dd5db55",
+          "text": "Product Availability Information",
+          "type": "istar.Resource",
+          "x": 110,
+          "y": 1736,
+          "customProperties": {
+            "Description": "information such as current stock availability and whether a product is in season."
+          }
+        },
+        {
+          "id": "a18b3ed8-f10e-4cde-95a2-36a79a25b332",
+          "text": "Informed Purchasing Decisions",
+          "type": "istar.Goal",
+          "x": 338,
+          "y": 1485,
+          "customProperties": {
+            "Description": "The Customer aims to make informed purchasing decisions based on accurate, accessible and reliable product, allergen, availability and organic certification information provided by the Marketplace System."
+          }
+        },
+        {
+          "id": "bfc31775-44a0-454d-a308-1d0910f64c66",
+          "text": "Review Allergen Information",
+          "type": "istar.Task",
+          "x": 614,
+          "y": 1469,
+          "customProperties": {
+            "Description": "The Customer reviews allergen information provided by the Marketplace System before purchasing to assess whether a product is suitable for their dietary and safety requirements."
+          }
+        },
+        {
+          "id": "53e655c1-1172-4515-b449-d456a14f1659",
+          "text": "Allergen Information",
+          "type": "istar.Resource",
+          "x": 618,
+          "y": 1594,
+          "customProperties": {
+            "Description": "Allergen information provided by the Marketplace System that enables the Customer to assess product suitability and make informed purchasing decisions before placing an order."
+          }
+        },
+        {
+          "id": "69ffb11b-4b9d-41c8-8320-99e33bcefb19",
+          "text": "Accurate Allergen Information",
+          "type": "istar.Quality",
+          "x": 623,
+          "y": 1753,
+          "customProperties": {
+            "Description": "The Customer expects allergen information provided by the Marketplace System to be accurate, complete and reliable to support safe and informed purchasing decisions."
+          }
+        },
+        {
+          "id": "517b65c9-5453-40a8-ba7c-70cf63a30eb3",
+          "text": "Reliable Organic Certification Information",
+          "type": "istar.Quality",
+          "x": 260,
+          "y": 1684,
+          "customProperties": {
+            "Description": "The Customer expects organic certification information provided by the Marketplace System to be reliable and appropriately verified, preventing misleading organic claims and supporting informed purchasing decisions."
+          }
+        },
+        {
+          "id": "c32c5755-b460-4077-b717-7319e8a4cc24",
+          "text": "Secure Handling of Personal Information",
+          "type": "istar.Quality",
+          "x": 393,
+          "y": 1624,
+          "customProperties": {
+            "Description": "The Customer expects the Marketplace System to protect their personal information against unauthorised access and misuse, collecting only necessary information, including during future payment processing."
+          }
+        },
+        {
+          "id": "f38d770e-7d9b-4fa5-966b-d40b75e7ed29",
+          "text": "Accessible Product Information",
+          "type": "istar.Quality",
+          "x": 484,
+          "y": 1561,
+          "customProperties": {
+            "Description": "The Customer expects product, allergen and availability information to be presented in a clear, accessible and understandable format, regardless of accessibility needs or digital literacy."
+          }
+        }
+      ]
+    }
+  ],
+  "orphans": [],
+  "dependencies": [
+    {
+      "id": "4ccb28d9-9d60-4950-b6c8-143a6c016ef5",
+      "text": "Organic Certification Verification Result",
+      "type": "istar.Resource",
+      "x": 1629,
+      "y": 81,
+      "customProperties": {
+        "Description": "The Marketplace System depends on the external Organic Certification Verification Service to provide a verification result confirming whether a producer's organic certification is valid. This result supports the validation of product listings that make organic claims."
+      },
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "1f29e2db-2143-4cb9-9f15-f0d558b4ce24"
+    },
+    {
+      "id": "2a17488e-2c15-4a8a-9e1e-5e963848ea83",
+      "text": "Updated Inventory and Seasonal Information",
+      "type": "istar.Resource",
+      "x": 1404,
+      "y": 7,
+      "customProperties": {
+        "Description": "The Marketplace System depends on the Producer to provide updated stock quantities and seasonal availability information so that product availability can be determined correctly."
+      },
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "ef38574b-a7e2-4147-8ef6-35de50d30f93"
+    },
+    {
+      "id": "72b68c61-ffb9-408f-ab7f-05925d9d3b9e",
+      "text": "Product Availability Correctly Updated",
+      "type": "istar.Goal",
+      "x": 28,
+      "y": 1336,
+      "customProperties": {
+        "Description": "The Producer depends on the Marketplace System to update product availability correctly whenever stock quantities or seasonal conditions change. Products with zero stock or outside their seasonal availability must be marked as unavailable."
+      },
+      "source": "ef38574b-a7e2-4147-8ef6-35de50d30f93",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "5e5cc303-7256-44e0-9a5f-62adc12261bd",
+      "text": "Product Availability Information",
+      "type": "istar.Resource",
+      "x": 602,
+      "y": 1208,
+      "customProperties": {
+        "Description": "The Customer depends on the Marketplace System to provide current product availability information based on stock quantities and seasonal conditions, allowing customers to identify which products are available for purchase."
+      },
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "60d4887e-2406-4d74-b896-8e1ab30cee70",
+      "text": "Allergen Information",
+      "type": "istar.Resource",
+      "x": 788,
+      "y": 1283,
+      "customProperties": {
+        "Description": "The Customer depends on the Marketplace System to provide relevant allergen information before purchasing a product, supporting informed purchasing decisions and food safety responsibilities."
+      },
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "1253b9c4-7857-4787-9cb5-d645ef824c00",
+      "text": "Accurate Allergen Information",
+      "type": "istar.Quality",
+      "x": 900,
+      "y": 1350,
+      "customProperties": {
+        "Description": "The Customer depends on the Marketplace System to provide accurate and reliable allergen information to support informed purchasing decisions and protect customer wellbeing."
+      },
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "4129170d-2f41-4cb8-924c-a9c334bea78f",
+      "text": "Product Allergen Information",
+      "type": "istar.Resource",
+      "x": 217,
+      "y": 1100,
+      "customProperties": {
+        "Description": "The Marketplace System depends on the Producer to supply relevant allergen information during product listing to support validation, food safety and informed customer purchasing decisions"
+      },
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "ef38574b-a7e2-4147-8ef6-35de50d30f93"
+    },
+    {
+      "id": "fe12351b-9f25-4b75-9a26-65d274d10e21",
+      "text": "Accurate Product Allergen Information",
+      "type": "istar.Quality",
+      "x": 350,
+      "y": 981,
+      "customProperties": {
+        "Description": "The Marketplace System depends on the Producer to provide truthful, accurate and complete allergen declarations because automated validation cannot independently establish the factual accuracy of product ingredients."
+      },
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "ef38574b-a7e2-4147-8ef6-35de50d30f93"
+    },
+    {
+      "id": "5312f85c-48d9-4aaa-9c5a-f13b9079353e",
+      "text": "Product information",
+      "type": "istar.Resource",
+      "x": 97,
+      "y": 1246,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "ef38574b-a7e2-4147-8ef6-35de50d30f93"
+    },
+    {
+      "id": "10041b95-820a-4f7a-aa73-02a1dd232e55",
+      "text": "Reliable Organic Certification Information",
+      "type": "istar.Quality",
+      "x": 651,
+      "y": 1103,
+      "customProperties": {
+        "Description": "The Customer depends on the Marketplace System to provide reliable organic certification information and prevent misleading organic product claims."
+      },
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "fad3c237-c10b-4b0a-9b45-a32ffbdac36b",
+      "text": "Secure Handling of Personal Information",
+      "type": "istar.Quality",
+      "x": 1148,
+      "y": 98,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "ef38574b-a7e2-4147-8ef6-35de50d30f93",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "c4919717-a491-459e-a28d-c60d752e61c9",
+      "text": "Secure Handling of Personal Information",
+      "type": "istar.Quality",
+      "x": 535,
+      "y": 747,
+      "customProperties": {
+        "Description": "The Customer depends on the Marketplace System to minimise personal data collection and protect personal information, including any future payment-related information."
+      },
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "7476286e-01be-4bb0-aaaf-6d366976c2d2",
+      "text": "Accessible Product Management",
+      "type": "istar.Quality",
+      "x": 1072,
+      "y": 193,
+      "customProperties": {
+        "Description": "The Producer depends on the Marketplace System to provide accessible and understandable product listing and inventory management interfaces without compromising necessary validation requirements."
+      },
+      "source": "ef38574b-a7e2-4147-8ef6-35de50d30f93",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "672751ed-7ba6-4220-be79-9064613634dc",
+      "text": "Accessible Product Information",
+      "type": "istar.Quality",
+      "x": 1005,
+      "y": 1397,
+      "customProperties": {
+        "Description": "The Customer depends on the Marketplace System to present product, allergen and availability information in an accessible and understandable manner."
+      },
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "5a469516-38d8-4098-b4ad-4b5a12e386b5",
+      "text": "Accurate and Up-to-Date Product Information",
+      "type": "istar.Quality",
+      "x": 1369,
+      "y": 175,
+      "customProperties": {
+        "Description": "The Marketplace System depends on the Producer to supply accurate, complete and up-to-date product information to support reliable product listings and inventory management."
+      },
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "ef38574b-a7e2-4147-8ef6-35de50d30f93"
+    },
+    {
+      "id": "cde1d5e8-feb9-4846-a9cf-c3dad4c89564",
+      "text": "Accurate Product Availability Information",
+      "type": "istar.Quality",
+      "x": 678,
+      "y": 824,
+      "customProperties": {
+        "Description": "The Customer depends on the Marketplace System to provide accurate and up-to-date product availability information reflecting stock levels and seasonal restrictions."
+      },
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "c72960f9-c625-4646-a785-a952e983cbe6",
+      "text": "Valid Product Listing Published",
+      "type": "istar.Goal",
+      "x": 1256,
+      "y": 46,
+      "customProperties": {
+        "Description": "The Producer depends on the Marketplace System to validate product information and successfully publish product listings that satisfy the required validation and certification requirements."
+      },
+      "source": "ef38574b-a7e2-4147-8ef6-35de50d30f93",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    }
+  ],
+  "links": [
+    {
+      "id": "ed9e88db-5eb0-4b86-a44b-eab68f59706c",
+      "type": "istar.DependencyLink",
+      "source": "c72960f9-c625-4646-a785-a952e983cbe6",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "30986ccc-8eb6-4dc0-aaf6-44e6d50b90e2",
+      "type": "istar.DependencyLink",
+      "source": "ef38574b-a7e2-4147-8ef6-35de50d30f93",
+      "target": "c72960f9-c625-4646-a785-a952e983cbe6"
+    },
+    {
+      "id": "b1fb9c2e-bded-4cd9-84e6-ef94035bdca3",
+      "type": "istar.DependencyLink",
+      "source": "cde1d5e8-feb9-4846-a9cf-c3dad4c89564",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "6cc94a94-9fc6-4257-8a97-cd24322ff224",
+      "type": "istar.DependencyLink",
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "cde1d5e8-feb9-4846-a9cf-c3dad4c89564"
+    },
+    {
+      "id": "cf241d75-46d2-4f37-a660-20d0e3b1a32a",
+      "type": "istar.DependencyLink",
+      "source": "5a469516-38d8-4098-b4ad-4b5a12e386b5",
+      "target": "ef38574b-a7e2-4147-8ef6-35de50d30f93"
+    },
+    {
+      "id": "663b1e85-3307-4c94-bb11-14b994a725a7",
+      "type": "istar.DependencyLink",
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "5a469516-38d8-4098-b4ad-4b5a12e386b5"
+    },
+    {
+      "id": "a5ed4d7a-1b79-46a8-adbb-682877ab3013",
+      "type": "istar.DependencyLink",
+      "source": "672751ed-7ba6-4220-be79-9064613634dc",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "c031e5b5-bda5-4aca-8e8a-4d883cfc2634",
+      "type": "istar.DependencyLink",
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "672751ed-7ba6-4220-be79-9064613634dc"
+    },
+    {
+      "id": "187c6d43-d7d1-44e7-aa9a-a06f45f2fd45",
+      "type": "istar.DependencyLink",
+      "source": "7476286e-01be-4bb0-aaaf-6d366976c2d2",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "eff5657c-b35d-4e70-a095-5316059d5103",
+      "type": "istar.DependencyLink",
+      "source": "ef38574b-a7e2-4147-8ef6-35de50d30f93",
+      "target": "7476286e-01be-4bb0-aaaf-6d366976c2d2"
+    },
+    {
+      "id": "42f27698-ad96-4c0c-b517-68a329452e43",
+      "type": "istar.DependencyLink",
+      "source": "c4919717-a491-459e-a28d-c60d752e61c9",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "435e4a70-925a-406e-908b-f3a5de133437",
+      "type": "istar.DependencyLink",
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "c4919717-a491-459e-a28d-c60d752e61c9"
+    },
+    {
+      "id": "c5eb764f-89a1-43e5-a861-0949ea154c80",
+      "type": "istar.DependencyLink",
+      "source": "fad3c237-c10b-4b0a-9b45-a32ffbdac36b",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "6c1d8d91-80cb-44da-8a2b-8d5955d5a282",
+      "type": "istar.DependencyLink",
+      "source": "ef38574b-a7e2-4147-8ef6-35de50d30f93",
+      "target": "fad3c237-c10b-4b0a-9b45-a32ffbdac36b"
+    },
+    {
+      "id": "8f489778-d44d-477e-924b-fc89b7bf9452",
+      "type": "istar.DependencyLink",
+      "source": "10041b95-820a-4f7a-aa73-02a1dd232e55",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "079f7c72-798d-4941-947b-8e9abba6eaa5",
+      "type": "istar.DependencyLink",
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "10041b95-820a-4f7a-aa73-02a1dd232e55"
+    },
+    {
+      "id": "e1452412-000f-4b33-8b06-47dfe7acb2cb",
+      "type": "istar.DependencyLink",
+      "source": "5312f85c-48d9-4aaa-9c5a-f13b9079353e",
+      "target": "ef38574b-a7e2-4147-8ef6-35de50d30f93"
+    },
+    {
+      "id": "b3bde1f2-7624-47f3-a182-b35e915ed40b",
+      "type": "istar.DependencyLink",
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "5312f85c-48d9-4aaa-9c5a-f13b9079353e"
+    },
+    {
+      "id": "8e4a5013-b853-493a-a6c9-90150e124190",
+      "type": "istar.DependencyLink",
+      "source": "fe12351b-9f25-4b75-9a26-65d274d10e21",
+      "target": "ef38574b-a7e2-4147-8ef6-35de50d30f93"
+    },
+    {
+      "id": "a5d28ac4-14c6-40b7-8256-df15ddef67ec",
+      "type": "istar.DependencyLink",
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "fe12351b-9f25-4b75-9a26-65d274d10e21"
+    },
+    {
+      "id": "37622249-7690-4832-96ac-ef3d4358f2ae",
+      "type": "istar.DependencyLink",
+      "source": "4129170d-2f41-4cb8-924c-a9c334bea78f",
+      "target": "ef38574b-a7e2-4147-8ef6-35de50d30f93"
+    },
+    {
+      "id": "6048aa10-5a8b-494f-bbe2-9f17d8f168d9",
+      "type": "istar.DependencyLink",
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "4129170d-2f41-4cb8-924c-a9c334bea78f"
+    },
+    {
+      "id": "411b1569-57e4-4006-9cc1-eac5000c0d22",
+      "type": "istar.DependencyLink",
+      "source": "1253b9c4-7857-4787-9cb5-d645ef824c00",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "55f3d6cd-5946-40c0-9d4b-5092cc8435fc",
+      "type": "istar.DependencyLink",
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "1253b9c4-7857-4787-9cb5-d645ef824c00"
+    },
+    {
+      "id": "d1da8359-be28-457d-beb2-94230bff849d",
+      "type": "istar.DependencyLink",
+      "source": "60d4887e-2406-4d74-b896-8e1ab30cee70",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "15e1211f-ec6c-4cf0-be94-b68ea9459908",
+      "type": "istar.DependencyLink",
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "60d4887e-2406-4d74-b896-8e1ab30cee70"
+    },
+    {
+      "id": "2d7c1e90-80a5-476c-a6cd-8b802125cf21",
+      "type": "istar.DependencyLink",
+      "source": "5e5cc303-7256-44e0-9a5f-62adc12261bd",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "ea4fd2ac-c7d2-4ef4-851b-4802b147e93d",
+      "type": "istar.DependencyLink",
+      "source": "3f403981-eb90-4548-a73c-2533a19e66de",
+      "target": "5e5cc303-7256-44e0-9a5f-62adc12261bd"
+    },
+    {
+      "id": "b01f0af6-04b8-4a1b-b831-8e51c78a086c",
+      "type": "istar.DependencyLink",
+      "source": "72b68c61-ffb9-408f-ab7f-05925d9d3b9e",
+      "target": "b4c00267-a266-49ee-9613-e2ddc0f9faaf"
+    },
+    {
+      "id": "cf04b647-acb4-4619-8640-cf34d4b3bb9f",
+      "type": "istar.DependencyLink",
+      "source": "ef38574b-a7e2-4147-8ef6-35de50d30f93",
+      "target": "72b68c61-ffb9-408f-ab7f-05925d9d3b9e"
+    },
+    {
+      "id": "44638b26-52d4-4a80-a335-f883d1983671",
+      "type": "istar.DependencyLink",
+      "source": "2a17488e-2c15-4a8a-9e1e-5e963848ea83",
+      "target": "ef38574b-a7e2-4147-8ef6-35de50d30f93"
+    },
+    {
+      "id": "9b59177f-5d03-41ca-b9e3-b4a6ea05783f",
+      "type": "istar.DependencyLink",
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "2a17488e-2c15-4a8a-9e1e-5e963848ea83"
+    },
+    {
+      "id": "7fc9cfc8-c6de-4bf1-8e49-097e47079645",
+      "type": "istar.DependencyLink",
+      "source": "4ccb28d9-9d60-4950-b6c8-143a6c016ef5",
+      "target": "1f29e2db-2143-4cb9-9f15-f0d558b4ce24"
+    },
+    {
+      "id": "b5b4f14c-ec8c-47b7-863c-f4114050bd6c",
+      "type": "istar.DependencyLink",
+      "source": "b4c00267-a266-49ee-9613-e2ddc0f9faaf",
+      "target": "4ccb28d9-9d60-4950-b6c8-143a6c016ef5"
+    },
+    {
+      "id": "94b6e403-9a97-4ceb-a039-e5171a9fed2b",
+      "type": "istar.AndRefinementLink",
+      "source": "afd9d398-4f93-40bc-978b-2217cf22e291",
+      "target": "264af993-283e-440e-b439-b7ce52587e00"
+    },
+    {
+      "id": "107965ae-d178-4d33-b35a-27a3a2382282",
+      "type": "istar.AndRefinementLink",
+      "source": "3a7a8918-b0fa-4828-842c-a97c20381cf7",
+      "target": "264af993-283e-440e-b439-b7ce52587e00"
+    },
+    {
+      "id": "0210b1c7-3725-446f-88b4-4ae74277eb90",
+      "type": "istar.AndRefinementLink",
+      "source": "43bd6c03-7ac1-4424-90b3-e8331e24de97",
+      "target": "264af993-283e-440e-b439-b7ce52587e00"
+    },
+    {
+      "id": "3b605abb-b1f5-4890-a64e-5f4ca759102b",
+      "type": "istar.OrRefinementLink",
+      "source": "6ed5ff4c-f0e2-4a09-b88a-794853d60152",
+      "target": "43bd6c03-7ac1-4424-90b3-e8331e24de97"
+    },
+    {
+      "id": "dd40ffdd-4b4e-4e6e-8b56-aa1e9b789e8b",
+      "type": "istar.AndRefinementLink",
+      "source": "a8d59a72-4530-44dc-9d02-10390fadfa72",
+      "target": "8696bf78-b451-49b2-8fda-6ab3bb015b36"
+    },
+    {
+      "id": "885c723f-0d4d-4216-9f65-5ad146a80009",
+      "type": "istar.AndRefinementLink",
+      "source": "11bafcd5-6318-4d2e-94d9-2060799d1972",
+      "target": "8696bf78-b451-49b2-8fda-6ab3bb015b36"
+    },
+    {
+      "id": "81deef39-a7f0-4f2e-bbbb-831b7c4463f2",
+      "type": "istar.AndRefinementLink",
+      "source": "3c6aec02-7f08-439f-b152-3a8589817422",
+      "target": "8696bf78-b451-49b2-8fda-6ab3bb015b36"
+    },
+    {
+      "id": "897aac8a-0790-464a-9fae-a3320e60c53b",
+      "type": "istar.ContributionLink",
+      "source": "3c6aec02-7f08-439f-b152-3a8589817422",
+      "target": "a55c9ee8-752d-4d8e-9c69-3d2f200ed660",
+      "label": "help"
+    },
+    {
+      "id": "8269011a-658b-43b4-94a8-d304e87105ef",
+      "type": "istar.ContributionLink",
+      "source": "11bafcd5-6318-4d2e-94d9-2060799d1972",
+      "target": "a55c9ee8-752d-4d8e-9c69-3d2f200ed660",
+      "label": "help"
+    },
+    {
+      "id": "f82b3bca-7732-4db8-b144-7acdc9feb139",
+      "type": "istar.ContributionLink",
+      "source": "a8d59a72-4530-44dc-9d02-10390fadfa72",
+      "target": "a55c9ee8-752d-4d8e-9c69-3d2f200ed660",
+      "label": "help"
+    },
+    {
+      "id": "df75c541-470f-46c2-ab15-4ac23fc4d611",
+      "type": "istar.ContributionLink",
+      "source": "afd9d398-4f93-40bc-978b-2217cf22e291",
+      "target": "9430768c-24e0-46b2-8dda-00fb3663420a",
+      "label": "help"
+    },
+    {
+      "id": "e3de054f-6a4e-4528-b866-c956d1fa0bf4",
+      "type": "istar.ContributionLink",
+      "source": "6ed5ff4c-f0e2-4a09-b88a-794853d60152",
+      "target": "9430768c-24e0-46b2-8dda-00fb3663420a",
+      "label": "help"
+    },
+    {
+      "id": "034749c9-1faf-4739-99e8-e94c2d181ebf",
+      "type": "istar.AndRefinementLink",
+      "source": "4bf7fd62-0724-432b-93e7-36c123300001",
+      "target": "592401ec-c67f-448e-bf17-4f122e88411e"
+    },
+    {
+      "id": "17c5b286-31c8-4cf1-af57-30e70e16efc6",
+      "type": "istar.AndRefinementLink",
+      "source": "c4353761-6b80-41be-82de-825d3723f87b",
+      "target": "592401ec-c67f-448e-bf17-4f122e88411e"
+    },
+    {
+      "id": "9651ddf0-92c8-44d0-820c-1af2bb194510",
+      "type": "istar.AndRefinementLink",
+      "source": "4613a2d7-f00c-4521-b885-94b1296d1bb7",
+      "target": "4bf7fd62-0724-432b-93e7-36c123300001"
+    },
+    {
+      "id": "1595652f-c035-4a63-9adf-0b9653abb67c",
+      "type": "istar.AndRefinementLink",
+      "source": "40f5b034-2b3d-45b6-947e-fd775da174fa",
+      "target": "c4353761-6b80-41be-82de-825d3723f87b"
+    },
+    {
+      "id": "dfd04112-fee3-49e2-b91e-b5d993ad343a",
+      "type": "istar.NeededByLink",
+      "source": "32af6bb2-7ca8-4d2c-be2a-ce0b2ed412a9",
+      "target": "4613a2d7-f00c-4521-b885-94b1296d1bb7"
+    },
+    {
+      "id": "f59d9f08-0a70-4a6f-9e8e-3cbf4126eeeb",
+      "type": "istar.NeededByLink",
+      "source": "b5d48be4-37f7-4a0a-9c01-e79c64ade25a",
+      "target": "40f5b034-2b3d-45b6-947e-fd775da174fa"
+    },
+    {
+      "id": "7e0208f3-0146-44be-9f6c-64af659a4230",
+      "type": "istar.ContributionLink",
+      "source": "4613a2d7-f00c-4521-b885-94b1296d1bb7",
+      "target": "4b667223-6164-421e-8de7-b950e25429a0",
+      "label": "help"
+    },
+    {
+      "id": "6f38d966-d7f1-489b-a5a3-beb89dc735a9",
+      "type": "istar.ContributionLink",
+      "source": "40f5b034-2b3d-45b6-947e-fd775da174fa",
+      "target": "4b667223-6164-421e-8de7-b950e25429a0",
+      "label": "help"
+    },
+    {
+      "id": "f350dae6-1329-457b-80a2-3666f8308ae4",
+      "type": "istar.AndRefinementLink",
+      "source": "4fcb5821-923d-4304-aec3-ef5f10179439",
+      "target": "cd5d350b-8804-4e42-8cb4-c7e48f56e10a"
+    },
+    {
+      "id": "6a174ce8-800f-4ca9-818e-380e83d7590a",
+      "type": "istar.NeededByLink",
+      "source": "ca552ea3-1843-4824-a486-4b868dd5db55",
+      "target": "4fcb5821-923d-4304-aec3-ef5f10179439"
+    },
+    {
+      "id": "93c9ef1c-8c9c-413a-b3bb-e2ef232287a4",
+      "type": "istar.AndRefinementLink",
+      "source": "6a71c759-95e9-4293-bb64-197a80be7c5d",
+      "target": "5801e806-7188-4961-8a6a-3e0412a726a7"
+    },
+    {
+      "id": "1cbc74ab-6bdc-430e-b0e4-6c3b90590b38",
+      "type": "istar.AndRefinementLink",
+      "source": "3ba3570e-ada1-432e-8727-4f1fd1caec13",
+      "target": "4613a2d7-f00c-4521-b885-94b1296d1bb7"
+    },
+    {
+      "id": "188b8648-8200-4916-a5d4-bccbe2bbb4e5",
+      "type": "istar.NeededByLink",
+      "source": "158b6816-da79-4f25-93c3-8a724965be15",
+      "target": "3ba3570e-ada1-432e-8727-4f1fd1caec13"
+    },
+    {
+      "id": "c9894061-a622-4912-82bd-fc9ae821f8d7",
+      "type": "istar.QualificationLink",
+      "source": "e3f177d3-2e92-4c73-8fbc-459e5de9cdb3",
+      "target": "158b6816-da79-4f25-93c3-8a724965be15"
+    },
+    {
+      "id": "3f993e73-e6c4-47d9-91da-c8154efbde9c",
+      "type": "istar.ContributionLink",
+      "source": "3ba3570e-ada1-432e-8727-4f1fd1caec13",
+      "target": "4b667223-6164-421e-8de7-b950e25429a0",
+      "label": "help"
+    },
+    {
+      "id": "ec95b944-dec5-44ac-bfbd-d4a77ac24f56",
+      "type": "istar.AndRefinementLink",
+      "source": "37625cd8-75a4-4ea6-888d-64b99813dc93",
+      "target": "afd9d398-4f93-40bc-978b-2217cf22e291"
+    },
+    {
+      "id": "30ac20a2-b951-4e45-a953-cf5a3cb7383c",
+      "type": "istar.AndRefinementLink",
+      "source": "9af0926d-f85c-4152-be4f-387fece2335c",
+      "target": "3f39546f-3745-4a9d-9cb0-60af0d58688d"
+    },
+    {
+      "id": "52853786-2c9a-4228-82c9-8b8065e4336a",
+      "type": "istar.NeededByLink",
+      "source": "dd370e5d-9ba2-416b-900b-b9c1df4bb5df",
+      "target": "9af0926d-f85c-4152-be4f-387fece2335c"
+    },
+    {
+      "id": "08fac1be-0a5a-4681-b670-e22a4f859edd",
+      "type": "istar.QualificationLink",
+      "source": "8a9f54b4-7ed4-407d-9c39-a27fc85e5b90",
+      "target": "dd370e5d-9ba2-416b-900b-b9c1df4bb5df"
+    },
+    {
+      "id": "4c0c4c52-0768-4927-878b-ee31ecd10e77",
+      "type": "istar.AndRefinementLink",
+      "source": "28314e25-67ea-46e8-804e-794d006ace79",
+      "target": "eeb5c39a-49e3-4d76-9e6e-58bc1067b11e"
+    },
+    {
+      "id": "6eb2df1f-31c3-40cf-8cf2-54dd708f9efc",
+      "type": "istar.QualificationLink",
+      "source": "58338565-26ed-4bb3-a75f-cd9dec0f88d8",
+      "target": "eeb5c39a-49e3-4d76-9e6e-58bc1067b11e"
+    },
+    {
+      "id": "20c55538-5db7-42f3-9e20-7c0ffef3b45c",
+      "type": "istar.QualificationLink",
+      "source": "082dba07-dfae-4802-82d8-416663cbd6b4",
+      "target": "264af993-283e-440e-b439-b7ce52587e00"
+    },
+    {
+      "id": "59243cad-b3a1-4ccd-a5c0-1f6942c2a281",
+      "type": "istar.QualificationLink",
+      "source": "082dba07-dfae-4802-82d8-416663cbd6b4",
+      "target": "8696bf78-b451-49b2-8fda-6ab3bb015b36"
+    },
+    {
+      "id": "51088bf5-21e3-4f4d-b492-7085a02fcde4",
+      "type": "istar.QualificationLink",
+      "source": "9ac55722-ab28-4a23-8a44-cc889e5199d5",
+      "target": "9af0926d-f85c-4152-be4f-387fece2335c"
+    },
+    {
+      "id": "536624ab-dc50-4161-a1b0-db01a9c93bde",
+      "type": "istar.QualificationLink",
+      "source": "d41ad5ea-c529-4bda-9613-b4dbac3d107d",
+      "target": "43bd6c03-7ac1-4424-90b3-e8331e24de97"
+    },
+    {
+      "id": "c585a483-ac09-4709-a895-858f63de9edf",
+      "type": "istar.ContributionLink",
+      "source": "6ed5ff4c-f0e2-4a09-b88a-794853d60152",
+      "target": "d41ad5ea-c529-4bda-9613-b4dbac3d107d",
+      "label": "help"
+    },
+    {
+      "id": "0315877f-61bc-4928-828f-0cc279d1a1af",
+      "type": "istar.AndRefinementLink",
+      "source": "bfc31775-44a0-454d-a308-1d0910f64c66",
+      "target": "a18b3ed8-f10e-4cde-95a2-36a79a25b332"
+    },
+    {
+      "id": "f4d9fb96-980b-49a4-a31e-4bbff4d8b280",
+      "type": "istar.NeededByLink",
+      "source": "53e655c1-1172-4515-b449-d456a14f1659",
+      "target": "bfc31775-44a0-454d-a308-1d0910f64c66"
+    },
+    {
+      "id": "b6cbb520-03dc-4d4e-928a-782c8367dda4",
+      "type": "istar.QualificationLink",
+      "source": "69ffb11b-4b9d-41c8-8320-99e33bcefb19",
+      "target": "53e655c1-1172-4515-b449-d456a14f1659"
+    },
+    {
+      "id": "5e85a857-2d84-42b6-ba60-90a5501ba27f",
+      "type": "istar.QualificationLink",
+      "source": "517b65c9-5453-40a8-ba7c-70cf63a30eb3",
+      "target": "a18b3ed8-f10e-4cde-95a2-36a79a25b332"
+    },
+    {
+      "id": "f311a52d-bcf8-4207-a591-d65a85ca397c",
+      "type": "istar.QualificationLink",
+      "source": "f38d770e-7d9b-4fa5-966b-d40b75e7ed29",
+      "target": "bfc31775-44a0-454d-a308-1d0910f64c66"
+    },
+    {
+      "id": "a34bd32f-1808-42e3-8a7c-3172e90e25c9",
+      "type": "istar.QualificationLink",
+      "source": "f38d770e-7d9b-4fa5-966b-d40b75e7ed29",
+      "target": "4fcb5821-923d-4304-aec3-ef5f10179439"
+    }
+  ],
+  "display": {
+    "1f29e2db-2143-4cb9-9f15-f0d558b4ce24": {
+      "backgroundColor": "#FAA0CC"
+    },
+    "5801e806-7188-4961-8a6a-3e0412a726a7": {
+      "width": 146.96875,
+      "height": 75
+    },
+    "6a71c759-95e9-4293-bb64-197a80be7c5d": {
+      "width": 140.96875,
+      "height": 60
+    },
+    "bdef909c-1622-4d18-a3eb-06fdbdcdd81b": {
+      "width": 165.96875,
+      "height": 52.5
+    },
+    "b4c00267-a266-49ee-9613-e2ddc0f9faaf": {
+      "backgroundColor": "#FAD199"
+    },
+    "264af993-283e-440e-b439-b7ce52587e00": {
+      "width": 106.96875,
+      "height": 50
+    },
+    "afd9d398-4f93-40bc-978b-2217cf22e291": {
+      "width": 109.96875,
+      "height": 61
+    },
+    "3a7a8918-b0fa-4828-842c-a97c20381cf7": {
+      "width": 125.96875,
+      "height": 59
+    },
+    "6ed5ff4c-f0e2-4a09-b88a-794853d60152": {
+      "width": 128.96875,
+      "height": 59
+    },
+    "43bd6c03-7ac1-4424-90b3-e8331e24de97": {
+      "width": 112.96875,
+      "height": 65
+    },
+    "8696bf78-b451-49b2-8fda-6ab3bb015b36": {
+      "width": 162.96875,
+      "height": 75
+    },
+    "a8d59a72-4530-44dc-9d02-10390fadfa72": {
+      "width": 127.96875,
+      "height": 57
+    },
+    "3c6aec02-7f08-439f-b152-3a8589817422": {
+      "width": 134.96875,
+      "height": 59
+    },
+    "11bafcd5-6318-4d2e-94d9-2060799d1972": {
+      "width": 146.96875,
+      "height": 61
+    },
+    "a55c9ee8-752d-4d8e-9c69-3d2f200ed660": {
+      "width": 156.0157470703125,
+      "height": 95.00994873046875
+    },
+    "9430768c-24e0-46b2-8dda-00fb3663420a": {
+      "width": 126.0067138671875,
+      "height": 62.5064697265625
+    },
+    "3f39546f-3745-4a9d-9cb0-60af0d58688d": {
+      "width": 147.03076171875,
+      "height": 51.25
+    },
+    "37625cd8-75a4-4ea6-888d-64b99813dc93": {
+      "width": 127.90829467773438,
+      "height": 52.25
+    },
+    "9af0926d-f85c-4152-be4f-387fece2335c": {
+      "width": 134.01614379882812,
+      "height": 51.25
+    },
+    "dd370e5d-9ba2-416b-900b-b9c1df4bb5df": {
+      "width": 119.01614379882812,
+      "height": 39.25
+    },
+    "8a9f54b4-7ed4-407d-9c39-a27fc85e5b90": {
+      "width": 110.04934692382812,
+      "height": 65.25677490234375
+    },
+    "eeb5c39a-49e3-4d76-9e6e-58bc1067b11e": {
+      "width": 165.9375,
+      "height": 62.689300537109375
+    },
+    "28314e25-67ea-46e8-804e-794d006ace79": {
+      "width": 141.24310302734375,
+      "height": 61.689300537109375
+    },
+    "58338565-26ed-4bb3-a75f-cd9dec0f88d8": {
+      "width": 115.66903686523438,
+      "height": 82.4124755859375
+    },
+    "d41ad5ea-c529-4bda-9613-b4dbac3d107d": {
+      "width": 105.72943115234375,
+      "height": 69.33222961425781
+    },
+    "ef38574b-a7e2-4147-8ef6-35de50d30f93": {
+      "backgroundColor": "#FA94B8"
+    },
+    "592401ec-c67f-448e-bf17-4f122e88411e": {
+      "width": 149.96875,
+      "height": 65
+    },
+    "4bf7fd62-0724-432b-93e7-36c123300001": {
+      "width": 120.96875,
+      "height": 67
+    },
+    "c4353761-6b80-41be-82de-825d3723f87b": {
+      "width": 118.96875,
+      "height": 73
+    },
+    "4613a2d7-f00c-4521-b885-94b1296d1bb7": {
+      "width": 116.96875,
+      "height": 43
+    },
+    "40f5b034-2b3d-45b6-947e-fd775da174fa": {
+      "width": 122.96875,
+      "height": 59
+    },
+    "b5d48be4-37f7-4a0a-9c01-e79c64ade25a": {
+      "width": 135.96875,
+      "height": 49
+    },
+    "4b667223-6164-421e-8de7-b950e25429a0": {
+      "width": 160.0169677734375,
+      "height": 85.50885009765625
+    },
+    "3ba3570e-ada1-432e-8727-4f1fd1caec13": {
+      "width": 142.9375,
+      "height": 46.25
+    },
+    "158b6816-da79-4f25-93c3-8a724965be15": {
+      "width": 107.9375,
+      "height": 40.25
+    },
+    "e3f177d3-2e92-4c73-8fbc-459e5de9cdb3": {
+      "width": 118.97335815429688,
+      "height": 69.25717163085938
+    },
+    "3f403981-eb90-4548-a73c-2533a19e66de": {
+      "backgroundColor": "#6CD7FA"
+    },
+    "cd5d350b-8804-4e42-8cb4-c7e48f56e10a": {
+      "width": 111.96875,
+      "height": 70
+    },
+    "4fcb5821-923d-4304-aec3-ef5f10179439": {
+      "width": 107.96875,
+      "height": 67
+    },
+    "ca552ea3-1843-4824-a486-4b868dd5db55": {
+      "width": 150.96875,
+      "height": 58
+    },
+    "a18b3ed8-f10e-4cde-95a2-36a79a25b332": {
+      "width": 102.9375,
+      "height": 57.689300537109375
+    },
+    "bfc31775-44a0-454d-a308-1d0910f64c66": {
+      "width": 122.9375,
+      "height": 51.689300537109375
+    },
+    "53e655c1-1172-4515-b449-d456a14f1659": {
+      "width": 108.9375,
+      "height": 46.689300537109375
+    },
+    "517b65c9-5453-40a8-ba7c-70cf63a30eb3": {
+      "width": 123.9754638671875,
+      "height": 53.694915771484375
+    },
+    "c32c5755-b460-4077-b717-7319e8a4cc24": {
+      "width": 114.40283203125,
+      "height": 69.69650268554688
+    },
+    "f38d770e-7d9b-4fa5-966b-d40b75e7ed29": {
+      "width": 95.397705078125,
+      "height": 59.695526123046875
+    },
+    "4ccb28d9-9d60-4950-b6c8-143a6c016ef5": {
+      "width": 171.96875,
+      "height": 90
+    },
+    "2a17488e-2c15-4a8a-9e1e-5e963848ea83": {
+      "width": 105.96875,
+      "height": 59
+    },
+    "72b68c61-ffb9-408f-ab7f-05925d9d3b9e": {
+      "width": 91.96875,
+      "height": 69
+    },
+    "5e5cc303-7256-44e0-9a5f-62adc12261bd": {
+      "width": 89.96875,
+      "height": 61
+    },
+    "60d4887e-2406-4d74-b896-8e1ab30cee70": {
+      "width": 107.9375,
+      "height": 50.689300537109375
+    },
+    "1253b9c4-7857-4787-9cb5-d645ef824c00": {
+      "width": 92.96551513671875,
+      "height": 67.69625854492188
+    },
+    "4129170d-2f41-4cb8-924c-a9c334bea78f": {
+      "width": 136.9375,
+      "height": 58.25
+    },
+    "fe12351b-9f25-4b75-9a26-65d274d10e21": {
+      "width": 123.974853515625,
+      "height": 69.25717163085938
+    },
+    "5312f85c-48d9-4aaa-9c5a-f13b9079353e": {
+      "width": 124.94873046875,
+      "height": 42.92303466796875
+    },
+    "10041b95-820a-4f7a-aa73-02a1dd232e55": {
+      "width": 116.52655029296875,
+      "height": 65.256591796875
+    },
+    "fad3c237-c10b-4b0a-9b45-a32ffbdac36b": {
+      "width": 114.9715576171875,
+      "height": 64.25665283203125
+    },
+    "c4919717-a491-459e-a28d-c60d752e61c9": {
+      "width": 142.97998046875,
+      "height": 95.259765625
+    },
+    "672751ed-7ba6-4220-be79-9064613634dc": {
+      "width": 117.9727783203125,
+      "height": 72.69686889648438
+    },
+    "5a469516-38d8-4098-b4ad-4b5a12e386b5": {
+      "width": 101.9678955078125,
+      "height": 87.0089111328125
+    },
+    "cde1d5e8-feb9-4846-a9cf-c3dad4c89564": {
+      "width": 113.97186279296875,
+      "height": 67.2569580078125
+    },
+    "c72960f9-c625-4646-a785-a952e983cbe6": {
+      "width": 127.9375,
+      "height": 69.25
+    },
+    "37622249-7690-4832-96ac-ef3d4358f2ae": {
+      "vertices": [
+        {
+          "x": 311,
+          "y": 454
+        }
+      ]
+    },
+    "2d7c1e90-80a5-476c-a6cd-8b802125cf21": {
+      "vertices": [
+        {
+          "x": 806,
+          "y": 1171
+        },
+        {
+          "x": 1001,
+          "y": 974
+        },
+        {
+          "x": 1061,
+          "y": 909
+        }
+      ]
+    },
+    "b01f0af6-04b8-4a1b-b831-8e51c78a086c": {
+      "vertices": [
+        {
+          "x": 497,
+          "y": 1184
+        },
+        {
+          "x": 602,
+          "y": 1114
+        }
+      ]
+    },
+    "cf04b647-acb4-4619-8640-cf34d4b3bb9f": {
+      "vertices": [
+        {
+          "x": 253,
+          "y": 80
+        },
+        {
+          "x": 229,
+          "y": 150
+        },
+        {
+          "x": 127,
+          "y": 341
+        }
+      ]
+    },
+    "44638b26-52d4-4a80-a335-f883d1983671": {
+      "vertices": [
+        {
+          "x": 520,
+          "y": 21
+        }
+      ]
+    },
+    "9b59177f-5d03-41ca-b9e3-b4a6ea05783f": {
+      "vertices": [
+        {
+          "x": 1039,
+          "y": 589
+        },
+        {
+          "x": 1205,
+          "y": 394
+        }
+      ]
+    },
+    "7fc9cfc8-c6de-4bf1-8e49-097e47079645": {
+      "vertices": [
+        {
+          "x": 1709,
+          "y": 268
+        },
+        {
+          "x": 1875,
+          "y": 265
+        },
+        {
+          "x": 1860,
+          "y": 321
+        }
+      ]
+    },
+    "94b6e403-9a97-4ceb-a039-e5171a9fed2b": {
+      "vertices": [
+        {
+          "x": 1555.98,
+          "y": 874
+        }
+      ]
+    },
+    "0210b1c7-3725-446f-88b4-4ae74277eb90": {
+      "vertices": [
+        {
+          "x": 1631.48,
+          "y": 902
+        }
+      ]
+    },
+    "3b605abb-b1f5-4890-a64e-5f4ca759102b": {
+      "vertices": [
+        {
+          "x": 1779,
+          "y": 1024
+        },
+        {
+          "x": 1753,
+          "y": 1023
+        }
+      ]
+    },
+    "f59d9f08-0a70-4a6f-9e8e-3cbf4126eeeb": {
+      "vertices": [
+        {
+          "x": 895,
+          "y": 299
+        },
+        {
+          "x": 881,
+          "y": 313
+        },
+        {
+          "x": 894,
+          "y": 338
+        },
+        {
+          "x": 900,
+          "y": 366
+        }
+      ]
+    },
+    "7e0208f3-0146-44be-9f6c-64af659a4230": {
+      "vertices": [
+        {
+          "x": 379,
+          "y": 363
+        },
+        {
+          "x": 404,
+          "y": 388
+        }
+      ]
+    }
+  },
+  "tool": "pistar.2.1.0",
+  "istar": "2.0",
+  "saveDate": "Thu, 10 Dec 2026 02:41:36 GMT",
+  "diagram": {
+    "width": 2444,
+    "height": 1858,
+    "name": "Bristol Regional Food Network - Strategic Dependency Model",
+    "customProperties": {
+      "Description": "This SD model represents the relationships and dependencies between stakeholders involved in the Bristol Regional Food Network's Producer Product Listing and Inventory Management use case.\nThis model focuses on how producers, the marketplace system, customers and the organic certification verification service depend on one another to support product listing, validation, inventory updates and seasonal availability.\nIt identifies goal, task, resource and quality dependencies to support requirements analysis and the development of operational BPMN models."
+    }
+  }
+}

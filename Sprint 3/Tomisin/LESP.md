@@ -6,14 +6,16 @@
 **Use Case:** Producer Product Listing and Inventory Management  
 **Author:** Tomisin  
 **Date:** 25 November 2026  
-**Last reviewed:** 2 December 2026  
-**Status:** Final Sprint 3 evaluation – independent unit testing completed; wider controls remain unverified
+**Last reviewed:** 10 December 2026
+**Status:** Refined following lecturer feedback – model responsibilities mapped; wider controls remain unverified
 
 ## 1. Introduction
 
 In this document, I look at the legal, ethical, social and professional issues that affect our Bristol Regional Food Network marketplace. I focus on the two functionalities our group selected: Product Listing and Validation, and Inventory and Seasonal Availability Management.
 
 I started by reviewing our models and identifying risks. I then linked those risks to the requirements and used independent testing to check some of the controls in the implementation. I also considered the evidence produced by my teammates and the limitations that still need to be addressed before wider deployment.
+
+Following lecturer feedback, I refined the SD and SR models to make stakeholder responsibilities for allergens, organic claims, privacy and accessibility explicit. The [Refined SD and SR model folder](i%2Amodels%20update/) contains the revised diagrams. These represent intended responsibilities rather than proof of implementation.
 
 ## 2. Evaluation Objectives
 
@@ -443,6 +445,26 @@ The regression tests support the missing-field control, but they do not establis
 
 ## 10. Connection to System Design
 
+### 10.0 Refined i* model mapping
+
+The dependency IDs below refer to the same external dependums in the refined SD and SR models, as indexed in [traceability.md](traceability.md). The SR elements explain how the responsibilities are intended to be supported internally.
+
+| Consideration | Supporting requirement | SD/SR dependencies | Internal SR elements | Evidence or remaining gap |
+|---|---|---|---|---|
+| L2, E1, S4 – producer allergen declarations (R01) | LESP-01 | SD-11, SD-12 | Provide Allergen Information; Product Allergen Details; Accurate Allergen Declarations; Validate Allergen Information | TC-01 passed; factual accuracy not verified |
+| L2, E1, S4 – customer allergen information (R01) | LESP-02 | SD-09, SD-10 | Allergen Information Available to Customers; Display Allergen Information; Review Allergen Information; Accurate Allergen Information | Customer display before purchase and information at delivery remain unverified |
+| L3, E1, S4, P5 – organic claims (R03, R05) | LESP-03 | SD-08, SD-13 | Check Organic Certification If Applicable; Reliable Organic Certification Information | TC-03, TC-08, TC-13, TC-16 support simulated decisions; recovery and genuine verification remain open |
+| L1, P2 – privacy (R02) | LESP-04 | SD-14, SD-15 | Protect Personal Information; Minimise Personal Data Collection; Secure Handling of Personal Information | TC-02 not executed; security controls and retention remain unverified |
+| S1, S2, E2 – producer accessibility (R07) | LESP-05 | SD-16 | Accessible Product Management | TC-10 not executed |
+| S1, S4 – customer accessibility (R07) | LESP-06 | SD-17 | Accessible Product Information; Browse Available Products; Review Allergen Information | Customer interface and accessibility remain unverified |
+| E1, S3 – accurate availability (R04) | REQ-06–REQ-11 | SD-04–SD-07 | Validate Inventory Update; Determine Product Availability; Update Product Availability Status; Accurate Product Availability Information | TC-04–TC-07 support calculations; propagation and automatic expiry remain open |
+| E2, E4 – consistent decisions (R06) | REQ-02, REQ-03, REQ-12 | SD-01, SD-03 (indirect) | Validate Product Information | TC-09 and TC-15 support repeatability and corrected inputs; explicit fairness and escalation requirements remain gaps |
+| E3, P1, P3, P4 – audit, testing, maintainability and integrity (R08–R10) | REQ-01–REQ-12 (supporting) | No dedicated dependums | Not explicitly represented as internal controls | Testing and documentation evidence exists; TC-11 not executed; review further modelling needs |
+
+The external dependencies are connected at actor level in the SR model. The internal certification result resource is not explicitly connected to the verification task. These are modelling limitations, not evidence of a runtime defect. The privacy goal includes minimisation but does not yet specify all security controls.
+
+For future payment integration, I recommend collecting only information necessary for the stated purpose, using an appropriate payment provider and retaining only justified transaction references and status information in the marketplace. Card security codes should not be retained after authorisation. Payment processing is outside our selected Task 1 functionality; this is a proposed Task 2 design constraint, not an implemented control (ICO, n.d.).
+
 ### 10.1 Product Listing and Validation
 
 The listing process is designed to support:
@@ -505,7 +527,7 @@ The requirement identifiers match traceability.md.
 | R09 | REQ-01–REQ-12 | Documentation and interface consistency | Artefact review |
 | R10 | REQ-06, REQ-11 | Appropriate audit records | TC-11 |
 
-Supporting security, accessibility and audit controls may require additional requirements beyond the original use case.
+Supporting requirements LESP-01–LESP-06 are now indexed in traceability.md and mapped in Section 10.0. Audit and other professional controls still require further design and verification.
 
 The test identifiers refer to test-cases.md and test-results.md. A mapped test is not necessarily an executed test.
 
@@ -563,6 +585,8 @@ The main outstanding work is to verify ownership-based authorisation, accessibil
 
 Automated validation cannot guarantee truthful producer declarations. The simulated certification service cannot establish genuine organic certification. I have not measured economic or environmental benefits, and the prototype tests cannot establish complete legal compliance.
 
+The refined i* models now explicitly represent selected LESP responsibilities. They do not establish that all 16 considerations are fully modelled or implemented. Customer-facing information, privacy enforcement and accessibility should be prioritised during integration.
+
 ## 14. Conclusion
 
 I identified 16 LESP considerations and grouped them into 10 risks. Allergen information was my highest priority because missing or incorrect information could have serious consequences for customers.
@@ -573,6 +597,8 @@ The inventory and simulated certification tests also support the intended busine
 
 
 ## 15. References
+
+The external references below are retained from the original evaluation; their current publication dates and wording have not been independently rechecked for this revision.
 
 BCS Code of Conduct. (n.d.). https://www.bcs.org/membership-and-registrations/become-a-member/bcs-code-of-conduct/
 
@@ -594,8 +620,7 @@ ICO. (n.d.). A guide to the data protection principles. https://ico.org.uk/for-o
 
 - Task 1 – Use Cases: Use Case 1.
 - UFCFTR-30-3 – Task 1 Assessment Brief.
-- Group 31 Strategic Dependency Model.
-- Group 31 Strategic Rationale Model.
+- Group 31 refined Sprint 3 SD and SR models: [Refined SD and SR model folder](i%2Amodels%20update/). Original Sprint 2 versions retained.
 - Group 31 Strategic BPMN.
 - Sprint 3 – Requirements Traceability and Model Consistency Review (traceability.md).
 

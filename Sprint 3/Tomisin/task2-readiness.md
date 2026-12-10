@@ -5,7 +5,8 @@
 **Use Case:** Producer Product Listing and Inventory Management  
 **Author:** Tomisin  
 **Date:** 2 December 2026  
-**Status:** Final Sprint 3 assessment
+**Last updated:** 10 December 2026
+**Status:** Refined integration assessment; outstanding controls documented
 
 ## 1. Introduction
 
@@ -37,7 +38,7 @@ Although most requirements are represented in our models, I identified some area
 - How seasonal availability is updated when a producer does not submit an inventory update.
 - Whether the remaining required product fields are checked by the validation service. Allergen validation has now been retested.
 
-These observations are recorded in `traceability.md`.
+These observations are recorded in [traceability.md](traceability.md). Following lecturer feedback, I refined the SD and SR models to retain the same 17 external dependencies and explicitly represent allergen information, reliable organic claims, privacy and accessibility. See the [Refined SD and SR model folder](i%2Amodels%20update/). OBS-02 and OBS-03 are addressed at model level; the remaining operational and integration gaps are not closed by these changes.
 
 Maintaining this traceability will be useful during Task 2 because changes to the implementation can be checked against the original requirements.
 
@@ -79,6 +80,8 @@ The following data should be shared or referenced where appropriate:
 | Producer ID | Identify the product owner |
 | Product name and description | Provide catalogue information |
 | Price | Support customer purchasing |
+| Allergen declaration | Support accurate customer information before purchase and at delivery |
+| Farm origin and relevant product dates | Support food information and traceability |
 | Stock quantity | Determine current inventory |
 | Availability dates | Determine seasonal availability |
 | Listing status | Identify whether a product is published or pending |
@@ -125,15 +128,29 @@ Our functionalities also provide information needed by other business processes.
 
 | Business process | Integration dependency |
 |---|---|
-| Customer Browsing and Ordering | Published products, prices and availability |
+| Customer Browsing and Ordering | Published products, prices, availability, allergen declarations and reliable organic information |
 | Order Management and Fulfilment | Product identifiers, stock quantities and producer information |
-| Payment Processing and Producer Settlements | Product prices and producer association |
+| Payment Processing and Producer Settlements | Product prices, order and producer references; only necessary payment status/reference data |
 | Food Quality Assurance and Traceability | Farm origin, allergens and certification information |
 | Sustainability and Community Engagement | Seasonal availability and relevant inventory information |
 
 For example, if a producer updates their stock quantity to zero, the customer ordering process should receive the updated availability information to prevent customers from ordering unavailable products.
 
 Reliable shared data storage and agreed interfaces will be important when these processes are integrated.
+
+### 4.4 Proposed integration acceptance checks
+
+| Requirement | Proposed integration work | Acceptance evidence needed |
+|---|---|---|
+| LESP-01, LESP-02 | Carry producer allergen declarations from validation into the shared catalogue and ordering/delivery processes | Incomplete declarations blocked; accurate stored declarations displayed before purchase and available at delivery |
+| LESP-03 | Carry certification and listing status into customer browsing | Pending or invalid claims cannot be published as verified; recovery and notification tested |
+| LESP-04 | Enforce ownership and minimise personal data | TC-02 and security/retention checks; payment provider handles card data where appropriate, no retained security codes after authorisation |
+| LESP-05, LESP-06 | Accessible producer forms and customer catalogue | TC-10 extended to customer views; keyboard and understandable feedback checks |
+| REQ-06–REQ-11 | Shared product records and consistent availability decisions | Listing eligibility, zero stock, replenishment, expiry without update and customer propagation tested |
+| REQ-12 | Handle request failure, timeout and pending recovery | Live exception, notification and controlled recovery tests |
+| E3 / R10 | Appropriate audit history | TC-11, authorised identifiers, timestamps and retention checks |
+
+These are proposed acceptance criteria, not completed tests. The shared product record is a proposed interface, not a confirmed database schema. The wider strategic BPMN should be reviewed with the team to agree how both selected operational processes connect to browsing, ordering and other subprocesses; no combined executable process is claimed here.
 
 ## 5. Independent Testing and Identified Issues
 
@@ -229,7 +246,7 @@ However, several areas still require verification before the implementation can 
 
 | Readiness area | Current status |
 |---|---|
-| Stakeholder and process models | Available |
+| Stakeholder and process models | Refined SD/SR available; wider BPMN integration review outstanding |
 | Requirements traceability | Completed with documented observations |
 | LESP evaluation | Completed with outstanding control verification |
 | Independent baseline testing | Completed: 11 of 12 passed |
@@ -240,11 +257,12 @@ However, several areas still require verification before the implementation can 
 | Shared product data storage | Unverified |
 | End-to-end Camunda execution | Group evidence available; not independently reproduced |
 | Security and ownership controls | Unverified |
-| Task 2 integration dependencies | Identified |
+| Task 2 integration dependencies | Identified; proposed acceptance checks in Section 4.4 |
+| Customer allergen display and accessibility | Modelled; implementation unverified |
 
 ### Recommended next steps
 
-Before completing Task 1:
+Before the Task 1 live demonstration (post-submission):
 
 - Confirm that the final Sprint 3 BPMN versions are used in the group demonstration.
 - Keep the original baseline and revised regression evidence alongside the group workflow evidence.
@@ -276,7 +294,7 @@ Our existing models, processes and services provide a starting point for Task 2.
 
 - Task 1 Assessment Brief – UFCFTR-30-3.
 - Task 1 Use Cases – Use Case 1.
-- Group 31 i* SD and SR models.
+- Group 31 refined Sprint 3 i* SD and SR models: [Refined SD and SR model folder](i%2Amodels%20update/).
 - Group 31 Strategic and Operational BPMN diagrams.
 - `traceability.md`
 - `LESP.md`

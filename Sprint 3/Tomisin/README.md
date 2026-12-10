@@ -19,6 +19,8 @@ For the LESP evaluation, I considered issues such as allergen information, organ
 
 I prepared 16 test scenarios and used Python's built-in `unittest` framework to test the business logic independently. I also reviewed the interfaces between the forms, BPMN processes and services, and considered how these components could be reused in Task 2.
 
+Following lecturer feedback, I manually refined the SD and SR models to include allergen information, organic certification reliability, personal data protection and accessibility. Both models retain 17 external dependencies. I updated the traceability and LESP documentation to distinguish modelled responsibilities from implemented and tested controls.
+
 ## 3. Testing results
 
 | Test suite | Checks | Passed | Failed |
@@ -36,7 +38,11 @@ Hamna's workflow and worker testing provides separate supporting group evidence 
 
 | File | Description |
 |---|---|
-| [traceability.md](traceability.md) | Requirement mappings and model consistency review |
+| [Refined SD Model – Diagram](i%2Amodels%20update/DAESD_Sprint3_Refined_SD_Model.png) | Updated stakeholder dependencies and LESP responsibilities |
+| [Refined SD Model – Editable](i%2Amodels%20update/DAESD_Sprint3_Refined_SD_Model.txt) | Editable piStar SD model |
+| [Refined SR Model – Diagram](i%2Amodels%20update/DAESD_Sprint3_Refined_SR_Model.png) | Updated stakeholder goals, tasks, resources and qualities |
+| [Refined SR Model – Editable](i%2Amodels%20update/DAESD_Sprint3_Refined_SR_Model.txt) | Editable piStar SR model |
+| [traceability.md](traceability.md) | Original requirements, supporting LESP requirements and SD/SR mappings |
 | [LESP.md](LESP.md) | Legal, ethical, social and professional evaluation and risks |
 | [test-cases.md](test-cases.md) | Planned scenarios and expected outcomes |
 | [test-results.md](test-results.md) | Actual results, defect, retesting and limitations |
@@ -82,10 +88,14 @@ One of the main things I learned was that having a correct process model does no
 
 I also learned how Git worktrees can be used to test another team member's code without interfering with their development branch. For Task 2, our existing models, processes and services provide a useful foundation, but we still need to consider how product information will be shared across the marketplace.
 
+The revised models provide a basis for linking product listing and inventory to customer browsing and ordering. The proposed shared data and acceptance checks are described in [task2-readiness.md](task2-readiness.md).
+
 ## 7. Limitations
 
 My automated tests check individual business rules and decisions, not complete live workflows. The certification service is simulated, and the timeout test checks the resulting decision rather than the actual Camunda timer. Authorisation, accessibility, audit records, shared persistent storage, automatic seasonal expiry and customer-facing availability still need further verification.
 
+The model refinements do not establish implementation of customer allergen display, privacy controls or accessibility. The SR dependencies remain at actor level and the internal certification result resource is not explicitly linked to its task.
+
 ## 8. AI assistance
 
-I used ChatGPT to help develop the independent testing scripts,  explain the testing approach. I executed the tests locally and recorded the actual results. The documentation distinguishes my testing from the work completed by other group members.
+I used ChatGPT to help develop the independent testing scripts, explain the testing approach, I manually made the modelling changes in piStar. I executed the tests locally and recorded the actual results. The documentation distinguishes my testing from the work completed by other group members.
