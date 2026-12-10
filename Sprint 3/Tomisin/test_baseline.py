@@ -1,4 +1,4 @@
-"""Independent Sprint 2 baseline checks. AI-assisted draft; review before submission."""
+
 import argparse
 import sys
 import unittest
@@ -35,7 +35,9 @@ class BaselineTests(unittest.TestCase):
 
     def test_TC01_missing_allergen_service(self):
         # Required control: applicable missing allergen information must be rejected.
-        self.assertFalse(validate_product(PRODUCT)['productValid'])
+        self.assertFalse(
+            validate_product(PRODUCT)['productValid']
+            ) # checks whether the validation decision is false, indicating that the product should not pass validation.
 
     def test_TC03_invalid_certification(self):
         result = verify_certification({'verificationResult': 'INVALID'})

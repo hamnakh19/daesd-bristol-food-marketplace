@@ -92,6 +92,8 @@ To stop the workers, press `Ctrl + C`.
 | `workers.py` | Camunda service task integration and message communication |
 | `test_connection.py` | Camunda connection testing |
 | `requirements.txt` | Python dependencies |
+| `database.py` | Database schema, product persistence and inventory updates |
+| `test_database.py` | Database functionality and persistence testing |
 
 ## 9. Camunda Service Task Job Types
 
@@ -123,8 +125,11 @@ These identifiers must match the executable BPMN service task definitions.
 
 ### Tested Process Versions
 
-- Product Listing and Validation – Version 5
-- Inventory and Seasonal Availability Management – Version 6
+- Product Listing and Validation – Version 5 (original integration testing)
+- Product Listing and Validation – Version 6 (database publication testing)
+- Inventory and Seasonal Availability Management – Version 6 (original integration testing)
+
+Additional live database integration testing confirmed successful product publication and inventory updates using the same persistent product record.
 
 ## 11. Product Listing Test Scenarios
 
@@ -162,6 +167,8 @@ Availability dates must be selected relative to the current date.
 - 42 Python business logic tests passed.
 - 6 Python worker tests passed.
 - 10 planned Camunda integration scenarios passed.
+- 6 database unit tests passed.
+- 2 additional live Camunda database integration tests passed.
 
 Testing covered:
 
@@ -193,6 +200,66 @@ These controls support reliable process execution, consumer protection and respo
 
 Organic certification responses are simulated rather than obtained from a live certification authority.
 
-Product publication and inventory updates are represented through Camunda process variables rather than persistent marketplace database storage.
+Product publication and inventory updates are now persisted using a local SQLite database, enabling shared product data between both operational business processes.
 
-The modular Python implementation provides a foundation for future integration with the Task 2 marketplace application, persistent data storage and external verification services.
+The current database supports prototype development. Future multi-user deployment may require a centralised database.
+
+The modular Python implementation provides a foundation for integration with the Task 2 marketplace application and external verification services.
+
+## 16. Database Implementation and Data Persistence
+
+During Sprint 3, SQLite database persistence was implemented to support integration between the Product Listing and Validation process and the Inventory and Seasonal Availability Management process.
+
+### Database Implementation
+
+- `database.py` – Defines the database schema and handles product storage, retrieval and inventory updates.
+- `marketplace.db` – Local SQLite database containing persistent product records.
+- `test_database.py` – Tests database functionality and validation.
+- `workers.py` – Updated to integrate database operations with Camunda service tasks.
+
+The database is automatically initialised when the Python workers start. SQLite is included in Python's standard library, so no additional database dependencies are required.
+
+### Database Setup
+
+To initialise the database manually, run:
+
+```bash
+python3 database.py
+```
+
+To execute the database tests, run:
+
+```bash
+python3 test_database.py
+```
+
+To start the integrated Camunda workers, run:
+
+```bash
+python3 workers.py
+```
+
+### Testing Results
+
+| Test | Result |
+|---|---|
+| Product storage | Passed |
+| Product retrieval | Passed |
+| Inventory update | Passed |
+| Data persistence | Passed |
+| Invalid inventory rejection | Passed |
+| Unknown product rejection | Passed |
+| Live Camunda product publication | Passed |
+| Live Camunda inventory update | Passed |
+
+All six database unit tests and both live database integration tests passed.
+
+During live integration testing, Fresh Carrots was published with a stock quantity of 50. The inventory management process subsequently updated the stock quantity to 25 while retaining the same product ID and database record.
+
+Testing screenshots are available in `Sprint 3/Hamna/Testing`.
+
+### Task 2 Integration Readiness
+
+The database provides a foundation for persistent product and inventory management in Task 2. Separating database operations from business logic and Camunda worker implementation improves maintainability and supports future extension.
+
+The current implementation uses a local SQLite database for prototype development. A shared database may be required for future multi-user deployment.
